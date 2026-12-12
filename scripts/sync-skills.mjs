@@ -2,18 +2,8 @@
 /**
  * Cross-platform skill sync for every execution context that runs this suite.
  *
- * Why this exists alongside update-installed-skills.ps1:
- *   - The PowerShell installer only targets Codex, so Claude Code — now the
- *     primary context for design work — had no lane at all and could not see
- *     design-distinctiveness, creative-director, or project-steward.
- *   - The Hermes runtime was mirrored by a hand-run Copy-Item documented in
- *     hermes-runtime-skills/README.md. A copy step maintained by discipline
- *     drifts; this makes it fingerprinted and idempotent like the others.
- *   - Both existing lanes are Windows-only, so nothing could run in CI, in a
- *     cloud agent session, or on macOS/Linux.
- *
- * Safety semantics are deliberately identical to update-installed-skills.ps1:
- * fingerprint every skill directory, keep a state file at each destination,
+ * Shared by the Windows updater and the CLI. Fingerprint every skill
+ * directory, keep a state file at each destination,
  * refuse to clobber a locally edited skill without --force, and back up
  * whatever is replaced.
  *
@@ -36,6 +26,7 @@ import {
   cpSync,
   existsSync,
   mkdirSync,
+  mkdtempSync,
   readFileSync,
   readdirSync,
   renameSync,
@@ -170,7 +161,7 @@ function discoverSkills(root) {
  * one-character edit both change the fingerprint. Returns null when absent,
  * which is how "not installed" is distinguished from "installed but empty".
  */
-function fingerprint(dir) {
+function fingerprint(dir, entry, legacy = false) {
   if (!existsSync(dir)) return null;
   const hash = createHash("sha256");
   const files = [];
@@ -183,18 +174,45 @@ function fingerprint(dir) {
   };
   walk(dir);
   files.sort();
+  const rows = [];
   for (const file of files) {
-    hash.update(path.relative(dir, file).split(path.sep).join("/"));
-    hash.update(readFileSync(file));
+    const key = path.relative(dir, file).split(path.sep).join("/");
+    const bytes = key === "SKILL.md" && entry !== undefined ? entry : readFileSync(file);
+    if (legacy) {
+      rows.push(key + "\t" + createHash("sha256").update(bytes).digest("hex"));
+    } else {
+      hash.update(key);
+      hash.update(bytes);
+    }
   }
+  // Windows PowerShell saved sorted path/hash rows and UTF-8 with a BOM.
+  if (legacy) hash.update(rows.sort((a, b) => a.localeCompare(b, "en-US", { sensitivity: "base" })).join("\n"));
   return hash.digest("hex");
+}
+
+// Only the Codex install uses agents/openai.yaml alone. Keep the shared source
+// intact for Claude and Hermes. Refuse to drop the directive without its policy.
+function codexEntry(dir) {
+  const text = readFileSync(path.join(dir, "SKILL.md"), "utf8");
+  const header = /^---\r?\n([\s\S]*?\r?\n)---(?:\r?\n|$)/.exec(text)?.[1];
+  if (!header || /^name: ([^\r\n]+)$/m.exec(header)?.[1] !== path.basename(dir) || !/^description: .+$/m.test(header)) {
+    throw new Error("Missing or mismatched SKILL.md metadata in " + dir);
+  }
+  const manual = /^disable-model-invocation: true\r?\n/m;
+  const policy = readFileSync(path.join(dir, "agents", "openai.yaml"), "utf8");
+  const explicit = /^policy:\s*\r?\n  allow_implicit_invocation: false$/m.test(policy);
+  const directives = header.match(/^disable-model-invocation:/gm) ?? [];
+  if (manual.test(header) !== explicit || directives.length !== Number(explicit)) {
+    throw new Error("Check manual invocation policy in " + dir);
+  }
+  return text.replace(header, () => header.replace(manual, ""));
 }
 
 function readState(targetDir) {
   const statePath = path.join(targetDir, STATE_FILE);
   if (!existsSync(statePath)) return {};
   try {
-    return JSON.parse(readFileSync(statePath, "utf8")).skills ?? {};
+    return JSON.parse(readFileSync(statePath, "utf8").replace(/^\uFEFF/, "")).skills ?? {};
   } catch {
     return {};
   }
@@ -207,13 +225,15 @@ function readState(targetDir) {
  * conflict       we installed it and someone edited it since
  * unknown-drift  something is there that we never recorded installing
  */
-function classify(name, sourceDir, destDir, saved) {
-  const sourceFp = fingerprint(sourceDir);
+function classify(name, sourceDir, destDir, saved, entry) {
+  const sourceFp = fingerprint(sourceDir, entry);
   const destFp = fingerprint(destDir);
   if (destFp === null) return { action: "add", sourceFp, destFp };
   if (destFp === sourceFp) return { action: "unchanged", sourceFp, destFp };
   if (Object.prototype.hasOwnProperty.call(saved, name)) {
-    return { action: saved[name] === destFp ? "update" : "conflict", sourceFp, destFp };
+    const untouched = saved[name] === destFp ||
+      (entry !== undefined && saved[name] === fingerprint(destDir, undefined, true));
+    return { action: untouched ? "update" : "conflict", sourceFp, destFp };
   }
   return { action: "unknown-drift", sourceFp, destFp };
 }
@@ -259,7 +279,8 @@ function syncTarget(target, args) {
   for (const [name, sourceDir] of [...skills].sort()) {
     if (args.skills.length && !args.skills.includes(path.posix.basename(name))) continue;
     const destDir = path.join(targetDir, ...name.split("/"));
-    plan.push({ name, sourceDir, destDir, ...classify(name, sourceDir, destDir, saved) });
+    const entry = target === "codex" ? codexEntry(sourceDir) : undefined;
+    plan.push({ name, sourceDir, destDir, entry, ...classify(name, sourceDir, destDir, saved, entry) });
   }
 
   const retiredManifest = readRetired();
@@ -297,6 +318,14 @@ function applyTarget(result, args) {
   const backupDir = path.join(targetDir, ".agentic-software-steward-backups", stamp);
   let usedBackup = false;
 
+  // Stage and verify every new copy before moving any existing installation.
+  const stage = changed.length ? mkdtempSync(path.join(targetDir, ".agentic-software-steward-stage-")) : null;
+  const staged = (item) => path.join(stage, ...item.name.split("/"));
+  for (const item of changed) {
+    cpSync(item.sourceDir, staged(item), { recursive: true });
+    if (item.entry !== undefined) writeFileSync(path.join(staged(item), "SKILL.md"), item.entry);
+    if (fingerprint(staged(item)) !== item.sourceFp) throw new Error("Incomplete stage for " + item.name);
+  }
   for (const item of changed) {
     if (existsSync(item.destDir)) {
       // Move the old copy aside rather than deleting it: a --force run should
@@ -307,8 +336,9 @@ function applyTarget(result, args) {
       usedBackup = true;
     }
     mkdirSync(path.dirname(item.destDir), { recursive: true });
-    cpSync(item.sourceDir, item.destDir, { recursive: true });
+    renameSync(staged(item), item.destDir);
   }
+  if (stage) rmSync(stage, { recursive: true });
 
   for (const entry of retiring) {
     // Same rule as a replaced skill: move it aside, never delete outright.
@@ -395,6 +425,7 @@ function main() {
   for (const result of results) {
     console.log(`\n=== ${TARGETS[result.target].label} ===`);
     if (result.skipped) {
+      if (args.targets.length === 1) process.exitCode = 1;
       console.log(`skipped: ${result.reason}`);
       continue;
     }

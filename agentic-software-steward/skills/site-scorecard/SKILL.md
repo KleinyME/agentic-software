@@ -10,12 +10,10 @@ Give an already-issued Blueprint its research-driven second read: what
 customers ask, how the site reads as a human artifact, what the page-by-page
 plan is — and AbeL's written review on top.
 
-Since the 2026-07-20 capture-to-client change, the record arrives COMPLETE:
-the Karbon server fills the judgment lane at capture time (marked in
-`internal.immediateJudgment`, mode `model_reviewed` or `instrument_derived`).
-The client has usually already seen it. This pass refines the judgment lane
-where real research contradicts the immediate pass, and adds the narrative
-review — it is a reviewer's improvement pass, not a first fill.
+Read the actual record and job instructions. A draft may have an immediate
+review or only measured findings. Neither establishes delivery. For a queued
+judgment, return a separate judged record at the requested path. Leave
+rendering, validation for delivery and sending to the server.
 
 The instrument lane measured; this skill judges. Never re-measure what the
 record already contains, and never present judgment as measurement. The
@@ -91,8 +89,10 @@ Recommended:
    `brand-direction` Establish Truth; vernacular and competitor language via
    `design-distinctiveness`. Save to the client's `research/` folder with
    sources and dates.
-3. **Question table** — the record arrives with 3–5 questions from the
-   immediate pass. Keep the ones research supports; replace weak or
+   If rendered evidence contains a WAF/security challenge, separate the challenge from the underlying site before interpreting titles, missing actions, axe refresh errors, or performance. XML sitemap endpoints are not thin customer pages. Use indexed content for attributed business research, not current visual scores. Try bounded recovery; if the actual layout remains inaccessible, leave unsupported visual dimensions null with an explicit reason. Request recapture when a decision depends on layout. Match multi-office directory profiles through official office links and addresses; affiliate evidence is not automatically network-wide proof.
+   Match public listings by official domain, phone and service/location identity before using their reviews, hours or categories. When general search returns unrelated namesakes, try a direct Maps business-and-city search before concluding the profile is unavailable. Exclude unrelated listings, note which observations they affected and leave them out of prescriptions.
+3. **Question table** — the record arrives with up to five questions from the
+   immediate pass. There is no minimum; preserve unknowns instead of adding filler. Keep the ones research supports; replace weak or
    flattering ones per `references/answer-availability.md`; check each
    against the live site (and concept on preview runs), record statuses and
    owner-facing notes. Every `contradictory` answer becomes a visible finding,
@@ -102,12 +102,16 @@ Recommended:
    transaction or regulatory risk, or is otherwise the highest-leverage issue.
    Do not let an easy-to-state phone, address, or hours discrepancy displace a
    larger positioning, proof, offer, or conversion problem.
-4. **Dimensions** — score all six against `references/scoring-anchors.md`,
+4. **Dimensions** — retain all six with supported scores or explicit null reasons.
+   Keep design_communication and owner_pride null without rendered review.
+   For supported scores use `references/scoring-anchors.md`,
    interpolating between bands, citing observed evidence in each
    `evidence` string. `ai_readability` must cite the instrument checks
    already in `citedChecks`; do not overwrite the machine lane's facts.
+   Use `not_checked` when answer availability has not been established.
+   That status is neither a defect nor a reason for publication homework.
 5. **Restructure plan** — one row per existing page (keep / rewrite / merge /
-   redirect / validate) plus `add` rows for missing answer-addresses.
+   redirect / validate) prefer improving existing pages before adding URLs.
    `add` and rewrite-for-answer rows link a homework item.
 6. **Homework** — for each `not_stated` / `answered_buried` question, write a
    `HomeworkSpec`: objective, suggested title and URL path, `mustContain`
@@ -116,25 +120,28 @@ Recommended:
    does not require it: identify the authoritative owner-approved value,
    synchronize priority listings, and rerun the question. A disclosed conflict
    between public phone numbers, addresses, or hours is a finding and an open
-   confirmation item, not a delivery blocker. Put it in `stillOpen` and
-   `narrativeReview.stillToConfirm`, leave the disputed fact unverified, and
-   deliver the Blueprint so the client can see what needs reconciliation.
+   confirmation item. Put it in `stillOpen`, keep the disputed fact unverified,
+   and reserve `stillToConfirm` for facts that block truthful delivery.
 7. **Readout** — fill `peopleView` meter values from the dimension scores
    (×10), set tones, and write the `diagnosis` paragraph in plain English.
-8. **Narrative review** — write the top-level `narrativeReview` object,
-   AbeL's plain-language client-facing review, first person, deadpan, no
-   hype: `{ "whatISee": <one honest paragraph on this business's
-   visibility>, "whatMattersMost": <the single highest-leverage issue and
-   why>, "whatIdChange": <the concrete first change>, "recommendedPackage":
-   { "name": <"Local Site + Care" | "Local Site (full handoff)" |
-   "Online Store" | "Custom Stack">, "why": <why this package fits,
-   grounded in the findings> }, "stillToConfirm": <what could not be
-   verified from the outside> }. This drives the review email and the
-   review section of the delivered document — it is the earned second ask.
-   `whatMattersMost` must name the issue with the greatest likely effect on
-   the stated buyer and business outcome, not merely the clearest unresolved
-   fact. Put subordinate contact discrepancies in `stillToConfirm` and their
-   linked finding/homework without repeating them as the review's thesis.
+8. **Narrative review** - write `whatISee`, `whatMattersMost`, `whatIdChange`,
+   `action`, `evidenceIds`, `recommendedPackage`, and `stillToConfirm`.
+   Lead with one observed fact and its location. Say what to do first.
+   For AI discovery, use the buyer’s actual question and the count of
+   returned answers that named the business. Distinguish citations from
+   endorsements. Give a page-specific edit in the business’s language and
+   a way to verify it. Use only verified facts. Put research limits beside
+   the evidence once. A missing sample is not a miss.
+   Choose `keep`, `improve`, `rebuild`, or `undetermined` before any package.
+   A healthy site can need no work. Prefer specific improvements to an existing
+   site. Rebuilding requires material observed problems or an explicit owner
+   goal, explaining why selective improvement is insufficient.
+   Improve/rebuild cite observed warn/fail check IDs; `owner_direction` cites
+   an active owner-stated audience or offer change. Preservation alone cannot
+   justify rebuilding. Templates, absent staff photos, optional metadata and
+   AI-list samples do not establish business harm or lost traffic or leads.
+   Set `recommendedPackage` to null except for rebuilding; then use a current
+   Karbon offer name and evidence-grounded `why`. `stillToConfirm` may be empty.
 9. **Gate bookkeeping** — set `factsVerified` honestly; write `stillOpen`
    (the most important unresolved gap, owner-facing); legacy drafts only:
    remove the "judgment pass not yet completed" blocker once steps 3–7 are
@@ -144,18 +151,16 @@ Recommended:
    or an unsafe contact recipe built from an unverified detected value. Do not
    promote an honestly disclosed public-fact discrepancy into a blocker. Write
    `internal.judge` with this session's judge identity (Hard Rule 2).
-10. **Validate** the completed record against the repository's canonical
+10. **Validate** in the checkout actually running the judgment worker.
+    Check its path first. Never edit the schema or a frozen observation
+    to pass a gate. Check the completed record against its canonical
     `contracts/visibility-blueprint.v3.schema.json` and run
     `validateJudgedBlueprintRecord` so runtime-only requirements such as the
     exact top-level `narrativeReview` and judge identity are checked too. A
     record that fails either gate is not done.
-11. **Store and render** the completed record back to its run folder.
-    Canonical jobs render through the Karbon server
-    (`POST /api/blueprint/v3/render`; audience `client` refuses records with
-    effective delivery blockers). Ad-hoc prospect runs may use the repository
-    document renderer as described in
-    `references/ad-hoc-prospect-blueprint.md`, but must still pass the same
-    structural gate and visually verify the PDF.
+11. **Return** the judged file separately, preserving the supplied draft.
+    For ad-hoc prospect runs only, follow `references/ad-hoc-prospect-blueprint.md`
+    for local rendering after validation and visually verify the PDF.
 
 ## Preview And Drift Runs
 
@@ -167,9 +172,9 @@ Recommended:
 
 ## Done Means
 
-- All six dimensions scored with cited evidence; questions 3–5 with statuses
+- All six dimensions have supported scores or explicit null reasons; up to five supported questions with statuses
   and owner-safe notes; restructure plan covers every known page; every
-  unanswered question has a homework item with an acceptance test.
+  demonstrated answer defect has a homework item with an acceptance test.
 - `narrativeReview` is written, complete, and grounded in the findings.
 - The measured lane is byte-identical to what arrived; remaining blockers
   are hard truth or safety failures, while disclosed public-fact conflicts stay

@@ -81,7 +81,7 @@
     },
     "questions": {
       "type": "array",
-      "minItems": 3,
+      "minItems": 0,
       "maxItems": 5,
       "items": {
         "type": "object",
@@ -121,11 +121,22 @@
         "required": ["checkId", "measureId", "status", "observed", "measuredAt"],
         "properties": {
           "checkId": { "type": "string", "minLength": 1 },
-          "measureId": { "$ref": "#/$defs/measureId" },
+          "measureId": { "anyOf": [{ "$ref": "#/$defs/measureId" }, { "type": "null" }] },
           "status": { "enum": ["pass", "warn", "fail", "informational", "not_collected", "blocked"] },
           "score": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
           "observed": { "type": "array", "items": { "type": "string" } },
-          "measuredAt": { "type": "string", "format": "date-time" }
+            "measuredAt": { "type": "string", "format": "date-time" },
+            "collection": {
+              "type": "object",
+              "required": ["status", "method", "sourceUrls", "scope"],
+              "properties": {
+                "status": { "enum": ["complete", "partial", "not_collected"] },
+                "method": { "type": "string" },
+                "sourceUrls": { "type": "array", "items": { "type": "string", "format": "uri" } },
+                "scope": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
         }
       }
     },
@@ -297,6 +308,10 @@
         "summary": { "type": "array", "items": { "type": "string" } }
       }
     },
+    "relatedHosts": {
+      "description": "Bounded PHP read of other subdomains on the owner's registrable domain; informational, outside the instrument lane and the planning score.",
+      "type": "object"
+    },
     "internal": {
       "type": "object",
       "description": "Never rendered client-side and never emailed. Sales fit, agent queue, judge notes, research sources."
@@ -310,7 +325,7 @@
       "enum": ["first_glance_clarity", "design_communication", "owner_pride", "trust_and_proof", "mobile_experience", "ai_readability"]
     },
     "answerStatus": {
-      "enum": ["answered_at_url", "answered_buried", "not_stated", "contradictory"]
+      "enum": ["answered_at_url", "answered_buried", "not_stated", "contradictory", "not_checked"]
     },
     "readoutMeter": {
       "type": "object",

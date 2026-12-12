@@ -1,6 +1,6 @@
 ---
 name: show-me-your-work
-description: Keep a reviewable decision trail for long, multi-phase, or unattended work: one TSV row per decision with why, evidence, and result. Use when a human reviews the run afterward, not for routine edits.
+description: "Keep a reviewable decision trail for long, multi-phase, or unattended work: one TSV row per decision with why, evidence, and result. Use when a human reviews the run afterward, not for routine edits."
 ---
 
 # Show Me Your Work

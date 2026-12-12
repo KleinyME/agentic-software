@@ -34,7 +34,11 @@ function parseFrontmatter(text) {
   const fm = {};
   for (const line of m[1].split(/\r?\n/)) {
     const kv = /^([A-Za-z0-9_-]+):\s*(.*)$/.exec(line);
-    if (kv) fm[kv[1]] = kv[2].replace(/^["']|["']$/g, '');
+    if (!kv) continue;
+    if (kv[1] === "description" && /:\s/.test(kv[2]) && !/^(["']).*\1$/.test(kv[2])) {
+      return { error: "quote the description containing a colon followed by a space" };
+    }
+    fm[kv[1]] = kv[2].replace(/^["']|["']$/g, '');
   }
   return { fm, body: text.slice(m[0].length) };
 }
@@ -58,6 +62,7 @@ for (const suite of SUITES) {
     const parsed = parseFrontmatter(readFileSync(skillPath, 'utf8'));
     if (!parsed) { errors.push(`${rel}/SKILL.md: no YAML frontmatter`); continue; }
 
+    if (parsed.error) { errors.push(`${rel}/SKILL.md: ${parsed.error}`); continue; }
     const { fm } = parsed;
     const dirName = rel.split('/').pop();
     const userInvoked = String(fm['disable-model-invocation']) === 'true';

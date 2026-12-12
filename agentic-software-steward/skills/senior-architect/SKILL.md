@@ -1,6 +1,6 @@
 ---
 name: senior-architect
-description: Plan modular, testable architecture from product intention: greenfield planning, major features, module boundaries, expensive-to-reverse decisions. For bloat, drift, or a V2 rebuild, use lean-product-architect first.
+description: "Plan modular, testable architecture from product intention: greenfield planning, major features, module boundaries, expensive-to-reverse decisions. For bloat, drift, or a V2 rebuild, use lean-product-architect first."
 ---
 
 # Senior Architect

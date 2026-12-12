@@ -20,9 +20,9 @@ Keep temporary crawlers and conversion scripts in the working repo's temp direct
 1. Run a fresh Karbon production audit and save the raw response unchanged.
 2. Crawl the important live pages and save desktop and narrow-mobile full-page captures. A machine audit alone cannot judge template dependence, local specificity, trust proof, hierarchy, or broken visual assets.
 3. Research first-party and credible public profiles. Record URL, date, exact supported fact, and any conflict. Public search snippets are leads/evidence of what is publicly visible, not authority equal to an owner-confirmed fact.
-4. If the audit response contains only `blueprintDraft`, use `completeImmediateBlueprint` to scaffold the issued record. A deterministic `instrument_derived` fallback is acceptable as scaffolding only. Do not ship its generic customer questions, decimal proxy scores, null human dimensions, generic restructure reasons, or synthetic homework unchanged.
+4. If the audit response contains only `blueprintDraft`, use `completeImmediateBlueprint` to scaffold the issued record. A deterministic `instrument_derived` fallback is acceptable as scaffolding only. Do not ship its generic customer questions, decimal proxy scores, generic restructure reasons, or synthetic homework unchanged.
 5. **Reconcile machine contact evidence before judgment.** Compare any detected phone, email, contact-form, address, and quote-path claims against the saved HTML/crawl. Telemetry endpoints (for example monitoring or error-reporting addresses) are not public business contacts, and digits scraped from scripts are not phone numbers. A bad detected value must never be copied into a recipe, `mailto:`, `tel:`, finding, or client summary. Because the measured lane is frozen, do not silently edit an issued instrument: correct and rerun the capture before issuance, or add a presentation blocker and withhold the client PDF until the capture pipeline is fixed.
-6. Replace/refine the judgment lane from live evidence: 3–5 real buyer questions, six anchored integer scores, people-side readout, page-by-page restructure plan, and question-linked homework. Keep the question count at 3–5, and verify every homework/acceptance `questionId` resolves after consolidating questions.
+6. Keep up to five real buyer questions with no minimum. Use all six dimensions with supported scores or explicit null reasons. Fill the people-side readout, page plan and question-linked homework. Use `not_checked` for unverified answers and assign no publication homework to them. Verify every linked question ID.
 7. Preserve the frozen measured lane byte-for-byte: `instruments`, `readout.machinesView`, `readout.planningSignal`, and `meta.sourceAccess`.
 8. Add the exact top-level `narrativeReview` shape required by `extractNarrativeReview`:
 
@@ -31,12 +31,14 @@ Keep temporary crawlers and conversion scripts in the working repo's temp direct
   "whatISee": "...",
   "whatMattersMost": "...",
   "whatIdChange": "...",
-  "recommendedPackage": { "name": "...", "why": "..." },
-  "stillToConfirm": "..."
+  "action": "undetermined",
+  "evidenceIds": [],
+  "recommendedPackage": null,
+  "stillToConfirm": ""
 }
 ```
 
-Do not put this object only under `internal`; validation and the rendered review will miss it.
+Replace the sample with the decision justified by the evidence. Follow step 8 in SKILL.md for action, evidence IDs and package eligibility. Only a rebuild may recommend a package. Do not put this object only under `internal`; validation and the rendered review will miss it.
 9. Add `internal.judge` using the dedicated judge identity. Keep research provenance and detailed notes under `internal`, never in client-visible copy.
 10. Validate with `validateJudgedBlueprintRecord` and the v3 schema before rendering.
 11. Render the client HTML/PDF only when presentation blockers are empty. A factual conflict can be reported without a blocker if the disputed value is omitted as an asserted business fact, `factsVerified` remains false, and the conflict remains visible with reconciliation work. Rank it by material buyer consequence rather than automatically making it the Blueprint's thesis. If the record asserts an unverified value, keep the blocker.
@@ -58,7 +60,7 @@ For materially inconsistent address, phone, hours, price, certification, or avai
 - Cite both sources precisely.
 - Link a homework item that establishes one owner-verified source of truth and synchronizes priority listings.
 - Set the applicable `factsVerified` flag to false.
-- Put the owner decision in both `stillOpen` and `narrativeReview.stillToConfirm`.
+- Put the owner decision in `stillOpen`. Reserve `narrativeReview.stillToConfirm` for a genuine delivery blocker.
 - When the conflict is subordinate, keep `whatMattersMost` anchored to the larger positioning, proof, offer, or conversion problem and avoid repeating the conflict as the Blueprint's opening thesis.
 - Never pick the majority value and present it as truth.
 
@@ -76,4 +78,4 @@ A file existing is not enough.
 
 ## Prospect-facing summary
 
-The Telegram handoff should be short and owner-readable: overall planning signal, six dimension scores, the one most important factual issue, 3–5 material findings, recommended direction, and the attached PDF. Keep the complete evidence in the artifact, not the chat message.
+The Telegram handoff should be short and owner-readable: overall planning signal, six dimension results, the one most important factual issue, material findings, recommended direction, and the attached PDF. Keep the complete evidence in the artifact, not the chat message.

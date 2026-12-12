@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
@@ -139,4 +140,68 @@ test("retires only manifest-listed skills, backing them up first", () => {
   );
 
   rmSync(target, { recursive: true, force: true });
+});
+
+test("Codex receives its own manual invocation policy and Claude retains its header", (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), "agentic-invocation-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const args = ["--target", "codex,claude", "--codex-dir", path.join(root, "codex"),
+    "--claude-dir", path.join(root, "claude"), "--skill", "site-scorecard,brand-copy-steward"];
+  const first = run(args);
+  assert.equal(first.status, 0, first.stderr);
+  const read = (target, file = "SKILL.md") =>
+    readFileSync(path.join(root, target, "site-scorecard", file), "utf8");
+  assert.match(read("claude"), /^disable-model-invocation: true$/m);
+  assert.equal(read("codex"), read("claude").replace(/^disable-model-invocation: true\r?\n/m, ""));
+  assert.match(read("codex", "agents/openai.yaml"), /^policy:\r?\n  allow_implicit_invocation: false$/m);
+  const automatic = (target) => readFileSync(path.join(root, target, "brand-copy-steward", "SKILL.md"));
+  assert.deepEqual(automatic("codex"), automatic("claude"));
+  const again = run([...args, "--dry-run"]);
+  assert.equal(again.status, 0, again.stderr);
+  assert.equal(again.stdout.match(/\[unchanged\]/g)?.length, 4);
+  const entry = path.join(root, "codex", "site-scorecard", "SKILL.md");
+  appendFileSync(entry, "\nlocal change\n");
+  const conflict = run(args);
+  assert.equal(conflict.status, 1);
+  assert.match(read("codex"), /local change/);
+});
+
+test("a previous Windows install upgrades safely, without assuming an untracked edit is old", (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), "agentic-legacy-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const args = ["--target", "codex", "--codex-dir", root, "--skill", "site-scorecard"];
+  const dir = path.join(root, "site-scorecard");
+  mkdirSync(dir);
+  const previous = "prior contents";
+  const file = path.join(dir, "SKILL.md");
+  const sha = (s) => createHash("sha256").update(s).digest("hex");
+  const legacy = { skills: { "site-scorecard": sha("SKILL.md\t" + sha(previous)) } };
+  writeFileSync(path.join(root, ".agentic-software-steward-sync.json"), "\uFEFF" + JSON.stringify(legacy));
+  writeFileSync(file, previous + " with a local edit");
+  assert.equal(run(args).status, 1);
+  assert.match(readFileSync(file, "utf8"), /local edit/);
+  writeFileSync(file, previous);
+  const synced = run(args);
+  assert.equal(synced.status, 0, synced.stderr);
+  assert.match(synced.stdout, /\[update\] site-scorecard/);
+  assert.match(run([...args, "--dry-run"]).stdout, /\[unchanged\] site-scorecard/);
+});
+
+test("a missing Codex policy fails before any manual skill is installed", (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), "agentic-incomplete-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const scripts = path.join(root, "scripts");
+  const source = path.join(root, "agentic-software-steward", "skills", "manual");
+  const dest = path.join(root, "installed");
+  mkdirSync(scripts);
+  mkdirSync(path.join(source, "agents"), { recursive: true });
+  const script = path.join(scripts, "sync-skills.mjs");
+  writeFileSync(script, readFileSync(SCRIPT));
+  writeFileSync(path.join(source, "SKILL.md"),
+    "---\nname: manual\ndescription: Manual.\ndisable-model-invocation: true\n---\n");
+  writeFileSync(path.join(source, "agents", "openai.yaml"), "interface:\n  display_name: Manual\n");
+  const result = spawnSync(process.execPath, [script, "--target", "codex", "--codex-dir", dest], { encoding: "utf8" });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /manual invocation policy/);
+  assert.equal(existsSync(dest), false);
 });

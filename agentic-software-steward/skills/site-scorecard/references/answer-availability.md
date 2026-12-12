@@ -6,7 +6,7 @@ accurately.
 
 ## Selecting Questions
 
-3–5 per business, phrased the way a real customer asks. Draw from these slots
+Up to five per business, with no minimum, phrased the way a real customer asks. Draw from these slots
 and the business's vernacular inventory (from `design-distinctiveness`
 research and `brand-direction` Establish Truth):
 
@@ -25,7 +25,8 @@ Score each question once per source:
 
 - `answered_at_url` — a correct answer exists at a stable, addressable URL whose purpose matches the question.
 - `answered_buried` — the answer exists but requires scrolling, menu-diving, embedded media, or inference.
-- `not_stated` — the source does not contain the answer.
+- `not_stated` — the checked source does not contain the answer.
+- `not_checked` — answer availability has not been verified. This is a research limit, not a demonstrated publication gap; do not assign publication homework to this status.
 - `contradictory` — the source (or the business's set of official properties) gives conflicting answers.
 
 ## Rules

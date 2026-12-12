@@ -1,6 +1,6 @@
 ---
 name: intent-aligned-review
-description: Review changes in two passes: user intent and requirements first, then correctness, security, tests, and release risk. Use before merging meaningful work. Not for diagnosing a failure; use diagnosing-bugs.
+description: "Review changes in two passes: user intent and requirements first, then correctness, security, tests, and release risk. Use before merging meaningful work. Not for diagnosing a failure; use diagnosing-bugs."
 ---
 
 # Intent-Aligned Review
