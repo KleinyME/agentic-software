@@ -125,7 +125,18 @@
           "status": { "enum": ["pass", "warn", "fail", "informational", "not_collected", "blocked"] },
           "score": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
           "observed": { "type": "array", "items": { "type": "string" } },
-          "measuredAt": { "type": "string", "format": "date-time" }
+            "measuredAt": { "type": "string", "format": "date-time" },
+            "collection": {
+              "type": "object",
+              "required": ["status", "method", "sourceUrls", "scope"],
+              "properties": {
+                "status": { "enum": ["complete", "partial", "not_collected"] },
+                "method": { "type": "string" },
+                "sourceUrls": { "type": "array", "items": { "type": "string", "format": "uri" } },
+                "scope": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
         }
       }
     },
@@ -296,6 +307,10 @@
         },
         "summary": { "type": "array", "items": { "type": "string" } }
       }
+    },
+    "relatedHosts": {
+      "description": "Bounded PHP read of other subdomains on the owner's registrable domain; informational, outside the instrument lane and the planning score.",
+      "type": "object"
     },
     "internal": {
       "type": "object",
