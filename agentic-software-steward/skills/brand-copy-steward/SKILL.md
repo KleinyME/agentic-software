@@ -1,6 +1,6 @@
 ---
 name: brand-copy-steward
-description: Create and review user-facing product copy: pages, onboarding, empty states, labels, buttons, errors, emails. Use whenever visible words in a UI change. Not for long-form ads; use 100-year-copywriting-engine.
+description: "Create and review user-facing product copy: pages, onboarding, empty states, labels, buttons, errors, emails. Use whenever visible words in a UI change. Not for long-form ads; use 100-year-copywriting-engine."
 ---
 
 # Brand Copy Steward

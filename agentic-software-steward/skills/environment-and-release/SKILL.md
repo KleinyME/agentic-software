@@ -1,6 +1,6 @@
 ---
 name: environment-and-release
-description: Run deployment environments and releases: preview versus production separation, deindex policy, branch and approval discipline, promotion, rollback, and live verification. Not for judging whether the change itself is correct; use intent-aligned-review.
+description: "Run deployment environments and releases: preview versus production separation, deindex policy, branch and approval discipline, promotion, rollback, and live verification. Not for judging whether the change itself is correct; use intent-aligned-review."
 ---
 
 # Environment And Release

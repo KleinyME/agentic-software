@@ -91,15 +91,31 @@ foreach ($skill in $skills) {
     }
   }
 
-  if (Test-Path -LiteralPath $quickValidator -PathType Leaf) {
-    & python $quickValidator $skill.FullName | Out-Host
-    if ($LASTEXITCODE -ne 0) {
-      $errors.Add("Codex quick validation failed: $($skill.Name)")
-    }
-  }
 }
 
-if (-not (Test-Path -LiteralPath $quickValidator -PathType Leaf)) {
+# Validate the exact files the installer gives Codex. The shared source still
+# carries Claude's invocation flag, checked against the Codex policy below.
+if (Test-Path -LiteralPath $quickValidator -PathType Leaf) {
+  $tmpRoot = [System.IO.Path]::GetFullPath([System.IO.Path]::GetTempPath())
+  $stageName = "agentic-codex-check-" + [guid]::NewGuid().ToString("N")
+  $installed = Join-Path $tmpRoot $stageName
+  New-Item -ItemType Directory -Path $installed | Out-Null
+  try {
+    & node (Join-Path $RepoRoot "scripts\sync-skills.mjs") --target codex --codex-dir $installed | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "Could not install the Codex skills for validation." }
+    foreach ($skill in $skills) {
+      & python $quickValidator (Join-Path $installed $skill.Name) | Out-Host
+      if ($LASTEXITCODE -ne 0) {
+        $errors.Add("Codex quick validation failed: $($skill.Name)")
+      }
+    }
+  } finally {
+    $target = (Resolve-Path -LiteralPath $installed).Path
+    if ($target -eq [System.IO.Path]::Combine($tmpRoot, $stageName)) {
+      Remove-Item -LiteralPath $target -Force -Recurse
+    }
+  }
+} else {
   $errors.Add("Missing Codex skill validator: $quickValidator")
 }
 
