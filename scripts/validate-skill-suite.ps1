@@ -139,6 +139,16 @@ if (Test-Path -LiteralPath $syncTest -PathType Leaf) {
   $errors.Add("Missing cross-context skill sync test: $syncTest")
 }
 
+$businessWorkflowTest = Join-Path $RepoRoot "scripts\validate-business-agent-workflow.test.mjs"
+if (Test-Path -LiteralPath $businessWorkflowTest -PathType Leaf) {
+  & node --test $businessWorkflowTest | Out-Host
+  if ($LASTEXITCODE -ne 0) {
+    $errors.Add("Portable business-agent workflow contract tests failed")
+  }
+} else {
+  $errors.Add("Missing portable business-agent workflow contract test: $businessWorkflowTest")
+}
+
 # Structural checks (frontmatter, invocation axis, description budgets, links)
 # live in the cross-platform validator so both lanes enforce one rule set.
 $structural = Join-Path $RepoRoot "scripts\validate-suite.mjs"

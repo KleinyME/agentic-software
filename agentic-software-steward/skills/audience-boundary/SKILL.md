@@ -90,7 +90,7 @@ Use this order when copy is involved:
 
 1. Establish product truth, stage, and audience boundary.
 2. Apply approved brand voice and the relevant copy specialist.
-3. Run the AI-writing audit or humanization pass.
+3. Run the AI-writing audit as findings only for locked copy. Route wording changes to the designated author; a polishing pass must not bypass the approved source. For Karbon websites follow the Marketing handoff in `brand-copy-steward`.
 4. Recheck claims and no-theater evidence before publishing.
 
 Generic style rules never outrank the approved voice, factual truth, or audience contract. Read [references/compatibility-routing.md](references/compatibility-routing.md) when external writing skills or rule packs are involved.
@@ -106,7 +106,7 @@ Check both code and behavior:
 - sent email or notification previews;
 - safe failure paths and production logging behavior.
 
-Add focused tests that prove prohibited fields are absent, not merely invisible.
+Add focused tests that prove prohibited fields are absent, not merely invisible. For authored decks, also prove required content survived and no new wording appeared. Follow [the locked-deck checks](references/ui-integration-patterns.md#locked-copy-decks) after builds, resumed runs and repairs.
 
 ## Finding Format
 

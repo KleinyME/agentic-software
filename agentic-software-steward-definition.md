@@ -10,7 +10,7 @@ Within that suite, Agentic Software Steward provides the technical execution har
 
 - Asks non-technical users about intention, not implementation trivia.
 - Translates intention into architecture, risk, design, security, copy, verification, and handoff.
-- Prefers smaller real vertical slices over larger fake or unwired features.
+- Delivers complete, distinctive outcomes across Creation, Implementation, and Maintenance modes while keeping engineering simple rather than shipping fake or unwired features.
 - Detects evidence-backed automation and exponential-leverage opportunities without forcing AI, graphs, an MTP, or organizational transformation onto ordinary software.
 - Broadens what agents may notice and suggest without silently broadening execution authority; uses bounded non-obvious option passes and read-only workflow-friction observation only when the situation qualifies.
 - Operates by the Reckless AI contract: strong reversible decisions proceed without permission theater, while consequential effects remain bounded by per-action authority or an accepted deterministic policy envelope.
@@ -177,7 +177,7 @@ Do not explain why a site is beautiful. Establish a business-appropriate directi
 
 ### Product And Engineering
 
-- `lean-product-architect`: smallest real business loop and deletion-first small-product architecture.
+- `lean-product-architect`: right-sized small-product architecture that simplifies the machinery without shrinking the user experience or enforcing a deletion quota.
 - `senior-architect`: durable architecture for complex, expensive-to-reverse systems.
 - `repo-foundation-bootstrap`: working-truth audit and minimum useful project foundation.
 - `project-memory-steward`: durable intention, architecture, operating truth, and reusable learning.

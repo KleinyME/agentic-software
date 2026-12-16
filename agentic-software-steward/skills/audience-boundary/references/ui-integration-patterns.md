@@ -97,6 +97,13 @@ If generation or validation fails:
 - do not display the raw provider response;
 - do not publish partial fields by guessing which ones are safe.
 
+## Locked Copy Decks
+
+1. Validate the authoritative deck before building. Resolve required IDs, reject missing or empty entries, and bind the checkpoint to a digest of the validated deck. Regenerate the public-only map if that digest changes; a successful old build can still serve stale copy.
+2. Project only public strings at build time. If a clean checkout uses a public fallback, compare the parsed map with the current approved projection, then build in a separate clean directory without the private inputs. Do not remove the working deck to simulate this case.
+3. Run the repository's copy gate on the final built pages. Require nonempty page and match counts, all required phrases in their intended surfaces, no unexpected authored strings and no private values. If markup joins or splits approved phrases, fix the binding or text boundaries and rebuild; do not edit the words to pass the check.
+4. Exercise browser-only states and inspect accessibility names, metadata and actual downloaded bytes against the same map. Distinguish user-entered values from authored labels. A static HTML pass does not cover client-generated text.
+
 ## Boundary Tests
 
 Test the serialized result, not only the component snapshot:

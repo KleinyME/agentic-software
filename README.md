@@ -148,6 +148,7 @@ The client approved this direction. Preserve the approved boldness and move the 
 - `software-steward`: implementation, architecture, identity, data, protocol integration, runtime correctness, and technical verification.
 - `graph-engineering`: loop-vs-graph decisions, fresh-context agent dispatch and assembly, task graphs, knowledge graphs, GraphRAG, and temporal memory.
 - `workflow-automation-architect`: evidence-based automation discovery, method selection, friction observation, and OB1/OpenBrain handoff.
+- `workflow-automation-architect` also owns portable role-shaped business-agent contracts, onboarding, and the bounded Sales and Marketing, Client Triage, Finance Review, Marketing Research, and Delivery Status starters. Customer systems connect through thin deployment adapters.
 - `local-client-prospector`: public-source local business discovery and typed qualification artifacts without contact authority.
 - `exponential-strategy`: conditional OpenExO strategy, intelligence-loop, coordination, and compounding-leverage analysis.
 - `diagnosing-bugs`: evidence-led diagnosis before fixes.

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentic.software/contracts/business-agent-workflow.v1.schema.json",
+  "title": "Portable Business Agent Workflow",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "version", "role", "intent", "ownership", "ports", "steps", "output", "actions", "controls", "evaluation"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "$ref": "#/$defs/slug" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "role": { "$ref": "#/$defs/slug" },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trigger", "actor", "outcome", "completion_evidence", "prohibited_outcomes"],
+      "properties": {
+        "trigger": { "$ref": "#/$defs/text" },
+        "actor": { "$ref": "#/$defs/text" },
+        "outcome": { "$ref": "#/$defs/text" },
+        "completion_evidence": { "$ref": "#/$defs/textArray" },
+        "prohibited_outcomes": { "$ref": "#/$defs/textArray" }
+      }
+    },
+    "ownership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["business_authority", "workflow_operator", "decision_owner", "pause_owner"],
+      "properties": {
+        "business_authority": { "$ref": "#/$defs/text" },
+        "workflow_operator": { "$ref": "#/$defs/text" },
+        "decision_owner": { "$ref": "#/$defs/text" },
+        "pause_owner": { "$ref": "#/$defs/text" }
+      }
+    },
+    "ports": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "direction", "authoritative_for", "capabilities", "single_writer"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "direction": { "enum": ["read", "write", "read_write"] },
+          "authoritative_for": { "$ref": "#/$defs/text" },
+          "capabilities": { "$ref": "#/$defs/textArray" },
+          "single_writer": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "method", "reads", "returns", "verifier", "fallback"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "method": { "enum": ["deterministic", "rule_table", "integration", "model", "agent_loop", "human"] },
+          "reads": { "$ref": "#/$defs/textArray" },
+          "returns": { "$ref": "#/$defs/text" },
+          "verifier": { "$ref": "#/$defs/text" },
+          "fallback": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_type", "destination_port", "visibility", "acceptance"],
+      "properties": {
+        "artifact_type": { "$ref": "#/$defs/snake" },
+        "destination_port": { "$ref": "#/$defs/slug" },
+        "visibility": { "enum": ["private", "internal", "external"] },
+        "acceptance": { "$ref": "#/$defs/text" }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "class", "status", "authority_port"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "class": { "type": "integer", "minimum": 0, "maximum": 4 },
+          "status": { "enum": ["allowed", "held", "forbidden"] },
+          "authority_port": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["initiative_ceiling", "action_class_ceiling", "idempotency_key", "retry_ceiling", "stop_conditions", "pause", "revoke"],
+      "properties": {
+        "initiative_ceiling": { "enum": ["observe", "suggest", "draft", "execute_reversible", "execute_gated"] },
+        "action_class_ceiling": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "idempotency_key": { "$ref": "#/$defs/text" },
+        "retry_ceiling": { "type": "integer", "minimum": 0 },
+        "stop_conditions": { "$ref": "#/$defs/textArray" },
+        "pause": { "$ref": "#/$defs/text" },
+        "revoke": { "$ref": "#/$defs/text" }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cases", "success_signals", "unauthorized_effects_maximum"],
+      "properties": {
+        "cases": { "$ref": "#/$defs/textArray" },
+        "success_signals": { "$ref": "#/$defs/textArray" },
+        "unauthorized_effects_maximum": { "const": 0 }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "textArray": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "snake": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$" }
+  }
+}

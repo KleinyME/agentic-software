@@ -43,7 +43,7 @@ flowchart TD
 |---|---|---|---|
 | 1. Constitution and intent | Actor, outcome, success evidence, prohibited outcomes, human authority, durable purpose constraints | Intent contract, product memory, purpose protocol when qualified | A vague mission statement or permission shortcut |
 | 2. Situation compiler and capability selection | Risk, reversibility, uncertainty, work shape, architecture mode, method, topology, specialists, overlays, gates | Situation Card, steward routing, automation/graph/exponential qualification | A universal mega-prompt or opaque automatic planner |
-| 3. Bounded execution | Smallest real vertical slice, explicit tools, write ownership, budgets, retries, stop conditions | Lean/senior architecture and specialist workflows | An unbounded agent workforce or assumed runtime |
+| 3. Bounded execution | Complete outcome in the chosen mode, explicit tools, write ownership, budgets, retries, stop conditions | Lean/senior architecture and specialist workflows | An unbounded agent workforce or assumed runtime |
 | 4. Assurance and release | Intent review, verification, audience boundaries, security, environment safety, rollback, release truth | Review, evidence, audience, security, live-environment, no-theater, release skills | A ceremonial checklist or worker self-approval |
 | 5. Observed and versioned learning | Outcomes, corrections, friction, eval cases, stable rules, durable project memory | Toby pattern, OB1/OpenBrain handoffs, validation scenarios, project memory | Unreviewed prompt mutation or autonomous policy change |
 
@@ -74,7 +74,7 @@ harness_job:
     assembler: "<one accountable owner>"
     assurance_context: "same | fresh"
   execution:
-    vertical_slice: "<smallest real outcome>"
+    vertical_slice: "<complete user outcome>"
     initiative_ceiling: "observe | suggest | draft | execute_reversible | execute_gated"
     human_gates: []
     stop_conditions: []
@@ -151,7 +151,7 @@ Graduate one proven workflow, not the entire suite. Do not build a general facto
 Measure the harness by:
 
 - Intent and requirement accuracy.
-- Time to the first working vertical slice.
+- Time to a verified complete user outcome.
 - Routing precision and unnecessary specialist activation.
 - Safety, audience, and authority violations.
 - Verification quality and escaped defects.

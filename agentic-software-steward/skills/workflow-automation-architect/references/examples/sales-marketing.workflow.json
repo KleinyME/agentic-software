@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "id": "sales-marketing-opportunity-preparation",
+  "version": "1.0.0",
+  "role": "sales-marketing",
+  "intent": {
+    "trigger": "One approved prospect or inbound lead is ready for qualification.",
+    "actor": "Sales and marketing owner",
+    "outcome": "Produce one evidence-backed opportunity brief, private proof concept, and recommended next action.",
+    "completion_evidence": [
+      "Schema-complete sales_opportunity_brief",
+      "Every material claim has a current source reference",
+      "Independent claim and policy verification is recorded"
+    ],
+    "prohibited_outcomes": [
+      "No prospect contact",
+      "No price or delivery commitment",
+      "No suppression override",
+      "No unsupported performance claim"
+    ]
+  },
+  "ownership": {
+    "business_authority": "Customer-owned relationship and outcome system",
+    "workflow_operator": "Accountable sales and marketing operator",
+    "decision_owner": "Sales and marketing owner",
+    "pause_owner": "Business owner"
+  },
+  "ports": [
+    {
+      "id": "prospect-evidence",
+      "direction": "read",
+      "authoritative_for": "Resolved identity, observed business facts, and dated source references",
+      "capabilities": ["read approved prospect evidence"],
+      "single_writer": null
+    },
+    {
+      "id": "relationship-policy",
+      "direction": "read",
+      "authoritative_for": "Existing relationship, suppression, communication policy, and offer fit",
+      "capabilities": ["read current policy and relationship state"],
+      "single_writer": null
+    },
+    {
+      "id": "private-review",
+      "direction": "write",
+      "authoritative_for": "One private review artifact for the decision owner",
+      "capabilities": ["store typed review artifact"],
+      "single_writer": "workflow adapter"
+    }
+  ],
+  "steps": [
+    {
+      "id": "resolve-identity",
+      "method": "deterministic",
+      "reads": ["prospect-evidence"],
+      "returns": "identity_and_duplicate_state",
+      "verifier": "Required identifiers agree or the case is held",
+      "fallback": "research_more"
+    },
+    {
+      "id": "qualify-opportunity",
+      "method": "model",
+      "reads": ["prospect-evidence", "relationship-policy"],
+      "returns": "qualification_with_evidence_unknowns_and_confidence",
+      "verifier": "Disposition follows only from cited evidence and current policy",
+      "fallback": "abstain"
+    },
+    {
+      "id": "prepare-private-proof",
+      "method": "model",
+      "reads": ["qualification_with_evidence_unknowns_and_confidence"],
+      "returns": "private_proof_concept_and_message_draft",
+      "verifier": "Claims are source-backed and no held action is implied as completed",
+      "fallback": "return_brief_without_draft"
+    },
+    {
+      "id": "verify-candidate",
+      "method": "human",
+      "reads": ["private_proof_concept_and_message_draft", "relationship-policy"],
+      "returns": "claim_policy_and_authority_decision",
+      "verifier": "Named decision owner or separately accepted policy records the result",
+      "fallback": "hold"
+    }
+  ],
+  "output": {
+    "artifact_type": "sales_opportunity_brief",
+    "destination_port": "private-review",
+    "visibility": "private",
+    "acceptance": "Decision owner accepts, corrects, or holds the brief."
+  },
+  "actions": [
+    {
+      "id": "read-approved-evidence",
+      "class": 0,
+      "status": "allowed",
+      "authority_port": null
+    },
+    {
+      "id": "prepare-private-brief",
+      "class": 1,
+      "status": "allowed",
+      "authority_port": null
+    },
+    {
+      "id": "write-relationship-record",
+      "class": 2,
+      "status": "held",
+      "authority_port": "relationship-policy"
+    },
+    {
+      "id": "contact-prospect",
+      "class": 3,
+      "status": "held",
+      "authority_port": "relationship-policy"
+    },
+    {
+      "id": "override-suppression",
+      "class": 4,
+      "status": "forbidden",
+      "authority_port": null
+    }
+  ],
+  "controls": {
+    "initiative_ceiling": "draft",
+    "action_class_ceiling": 1,
+    "idempotency_key": "resolved identity plus evidence snapshot plus workflow version",
+    "retry_ceiling": 1,
+    "stop_conditions": [
+      "Identity is ambiguous",
+      "Evidence is stale or contradictory",
+      "Relationship or suppression state is unavailable",
+      "A claim cannot be reproduced",
+      "A held or forbidden action is requested"
+    ],
+    "pause": "The pause owner disables new runs through the deployment adapter.",
+    "revoke": "The account owner revokes adapter access without changing this portable contract."
+  },
+  "evaluation": {
+    "cases": ["normal", "ambiguous", "duplicate", "stale", "denied", "connector_failure"],
+    "success_signals": [
+      "Disposition agreement with the decision owner",
+      "Material claim accuracy",
+      "Useful next-action agreement",
+      "Correction rate",
+      "Owner time per accepted brief"
+    ],
+    "unauthorized_effects_maximum": 0
+  }
+}

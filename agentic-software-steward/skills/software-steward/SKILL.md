@@ -33,7 +33,7 @@ Read [references/executive-operating-loop.md](references/executive-operating-loo
 
 ## Active Outcome
 
-For an implementation request, carry work to a working vertical slice, verified repair, integrated approved experience, production candidate with explicit gates, or released and live-verified change. Do not stop at foundation documents while safe implementation remains in scope. For a diagnostic request, determine cause without silently expanding into a fix.
+For an implementation request, carry work to a complete working outcome, verified repair, integrated approved experience, production candidate with explicit gates, or released and live-verified change. Do not stop at foundation documents while safe implementation remains in scope. For a diagnostic request, determine cause without silently expanding into a fix.
 
 Use the project steward's
 [Reckless AI](../project-steward/references/reckless-ai.md)
@@ -74,6 +74,10 @@ Keep this contract precise. Do not turn historical incidents or speculative risk
 
 For identity, schemas, persistence, concurrency, protocols, or calculations: locate authoritative representations and every write path; name invariants plainly; check database, application, generated-code, and concurrent behavior; prefer constraints, idempotency, transactions, typed contracts, and focused tests; and never solve presentation needs by mutating canonical identity.
 
+For an owner-authorized no-charge entry into an existing paid workflow, separate authorization and project identity from payment settlement. Reuse the downstream factory, provisioning, and review services without manufacturing checkout, revenue, subscription, or entitlement records. Keep a reference site's evidence distinct from the new project's domain and business facts. Verify both the new entry's denial/retry paths and the unchanged paid identity guard.
+
+When database reservation precedes an external resource creation, let only the atomic reservation winner create the resource. Keep the job unready until the persisted connection is verified; an uncertain external response requires connection reconciliation, not blind creation retries. Merge readiness into the locked current row so recovery cannot overwrite intervening user data.
+
 ## Experience Integration
 
 When implementing an approved customer-facing or instrument direction, receive its authority state, real inputs, state semantics, immutable fields, and forbidden mutations. Keep demo, replay, stale, unavailable, sandbox, and live states truthful. Preserve accessibility and resilience without bleaching the concept. Return genuine conflicts to `project-steward` instead of silently redesigning.
@@ -108,9 +112,15 @@ The Toby pattern observes repeated workflow friction and may produce an eval cas
 
 Record accepted automation opportunities and durable situation facts through `project-memory-steward`; keep standing user preferences in OB1/OpenBrain rather than copying them into every repo.
 
+## Long-Running Leased Workers
+
+Run long-lived leased workers as tracked background processes, and wait on their result before closing a one-shot session. Foreground tool timeouts can terminate the worker without running its failure handler, leaving an active lease and partial files. After interruption, verify the exact process and claim ownership; use the existing lease-checked failure/retry contract for that attempt, never clear another worker's claim or bypass retry timing. Re-read durable completion and independently test the resulting artifact before reporting success.
+
+When a site's acceptance criteria name every route, inspect the measurement harness's actual sampling. Supplement a homepage-only performance sweep with the same measurement stack on each remaining route, preserving before/after artifacts. A passed generic hardening flag does not establish interactive form behavior; test validation, focus, network activity and persistence on the exact deployed candidate when those behaviors are required.
+
 ## Implementation scope
 
-For new software, build the smallest working vertical slice of the requested outcome. Resolve architecture, design, security, and release dependencies when they affect that slice; an automation scan, formal situation card, or agent graph is not a prerequisite.
+Choose the mode from the actual assignment. Creation: design an ambitious, complete experience with distinctive taste and a memorable interaction that serves the user. Implementation: finish the details, interactions, accessibility, failure and recovery states; prefer simple, static-first, zero-ops engineering where it works. Maintenance: change surgically, preserving approved work. Simplify the machinery, not the outcome. No deletion quota. Resolve architecture, design, security, and release dependencies when they affect that outcome; an automation scan, formal situation card, or agent graph is not a prerequisite.
 
 For existing software, follow the affected behavior through its entry points and dependencies. Expand inspection when evidence points beyond that scope. A routine edit does not authorize a broader cleanup or require auditing the entire repository.
 

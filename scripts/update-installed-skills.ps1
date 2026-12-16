@@ -1,9 +1,12 @@
 param(
   [string]$RepoRoot,
   [string]$CodexSkillsDir,
+  [string]$BackupDir,
   [switch]$NoPull,
   [switch]$DryRun,
-  [switch]$Force
+  [switch]$Force,
+  [switch]$AllowDowngrade,
+  [switch]$Retire
 )
 
 $ErrorActionPreference = "Stop"
@@ -36,10 +39,13 @@ if (-not $NoPull) {
   }
 }
 
-# One installer owns staging, drift detection, backups and Codex metadata.
+# One installer owns staging, drift detection, downgrade protection, external backups and Codex metadata.
 $sync = Join-Path $RepoRoot "scripts\sync-skills.mjs"
-$arguments = @($sync, "--target", "codex", "--codex-dir", $CodexSkillsDir)
+$arguments = @($sync, "--repo-root", $RepoRoot, "--target", "codex", "--codex-dir", $CodexSkillsDir)
+if ($BackupDir -and $BackupDir.Trim() -ne "") { $arguments += @("--backup-dir", $BackupDir) }
 if ($DryRun) { $arguments += "--dry-run" }
 if ($Force) { $arguments += "--force" }
+if ($AllowDowngrade) { $arguments += "--allow-downgrade" }
+if ($Retire) { $arguments += "--retire" }
 & node @arguments
 if ($LASTEXITCODE -ne 0) { throw "Codex skill sync failed with exit code $LASTEXITCODE." }

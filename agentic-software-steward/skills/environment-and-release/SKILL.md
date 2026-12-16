@@ -140,4 +140,4 @@ For meaningful changes, use `intent-aligned-review` before release and `evidence
 
 Report: environment name and stage; branch and target; connected resources; crawl and index policy; what changed; checks and visual or behavioral evidence; simulations, sandbox dependencies, or provisional content remaining; promotion blockers; rollback and unresolved risk; what actually shipped; and the next safe step.
 
-Do not commit, push, merge, delete a branch, discard changes, or remove an unmerged worktree without the authority required by the user and repository policy.
+Do not commit, push, merge, delete a branch, discard changes, or remove an unmerged worktree without the authority required by the user and repository policy. If a Windows GitHub push stalls while `gh` works, follow [references/windows-github-push.md](references/windows-github-push.md).

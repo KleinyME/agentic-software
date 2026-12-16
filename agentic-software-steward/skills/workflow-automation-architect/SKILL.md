@@ -133,6 +133,16 @@ Start with deterministic telemetry and periodic read-only review. Use a bounded 
 
 Read [references/workflow-contract.md](references/workflow-contract.md) when the opportunity is accepted for design or implementation.
 
+When the user wants a role-shaped business agent, implementation session, or
+portable client deployment, read
+[references/business-agent-onboarding.md](references/business-agent-onboarding.md),
+then use the
+[portable business agent contract](references/business-agent-contract.md).
+Choose one first job from the
+[business role workflow catalog](references/business-role-workflows.md). Keep
+provider, account, credential, endpoint, and runtime details in a thin
+deployment adapter so the core workflow can move between customers and systems.
+
 For a marketing test, campaign, message, asset, channel, or audience hypothesis,
 also read
 [references/marketing-experiment-contract.md](references/marketing-experiment-contract.md).
@@ -152,6 +162,9 @@ Record:
 - Confidence thresholds, deterministic validation, fallbacks, and human gates.
 - Retry, time, cost, recursion, and cancellation limits.
 - Pilot scope and success metrics.
+- For a portable business agent: logical integration ports, adapter-owned
+  deployment details, one typed role workflow, and an explicit action-class
+  ceiling.
 
 Do not create, schedule, deploy, or enable an automation merely because it was suggested. A suggestion is not execution authority.
 

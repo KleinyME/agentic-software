@@ -36,6 +36,14 @@ A useful smoke script should fail if the title/H1/CTA/schema belong to an authen
 - If the preview is protected, configure a Deployment Protection Exception or another approved review-access path. Do not declare it shareable merely because deployment succeeded.
 - If a stable `vercel.app` alias is intentionally used as a review surface, label it clearly as a review-only prototype and confirm that no client domain or production promotion occurred.
 
+## Same-image optimization and revision recovery
+
+- Route requests to resize or compress existing imagery through deterministic local encoding, not image generation. Preserve original source bytes and record derivative dimensions, byte sizes and provenance; a generation result is not proof that the original appearance was preserved.
+- When the ordinary media workflow exposes an injectable fulfillment adapter, real local conversions may fulfill that contract. Preserve failed receipts, generate and decode every output, and let the normal worker perform placement, build, review, commit and portal recording. Never manufacture successful receipts or edit completion/approval state to bypass a gate.
+- Respect persisted retry times and active claims. Resume the same revision from checkpoints only after its prior worker has stopped; a dry-run match does not prove the atomic claim is currently eligible.
+- Measure image-size deltas from the browser-selected currentSrc at matched viewport and pixel density. Set the viewport before navigation and await image decoding; a responsive source switch can otherwise leave a stale crop in screenshots.
+- Compare reviewer findings with the original candidate before calling them regressions. A retained mobile-hidden tagline is different from a newly removed service; disclose relevant inherited limits without silently expanding a completed revision.
+
 ## Evidence to preserve
 
 - build/check output

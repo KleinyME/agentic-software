@@ -75,5 +75,6 @@ Report the exact commands and inspections used. State remaining fake/demo/stub b
 - Do not substitute confidence, code inspection, or an agent report for execution evidence when execution is available.
 - Do not claim the entire suite passes after running only a subset.
 - Do not claim a requirement is met merely because tests pass.
+- For site expansion, compare the generated route inventory and rendered navigation with the requested page scope before accepting a completed stage or portal message. A successful build and preserved homepage can still conceal that no pages were added.
 - Do not conceal skipped tests, warnings, environment differences, or unavailable checks.
 - Do not perform destructive or live verification without authority.

@@ -5,7 +5,7 @@ description: Right-size architecture for solo-founder, small-business, vibe-code
 
 # Lean Product Architect
 
-Design the smallest real business loop that works. Teach small, practical best practices without enterprise cosplay. Prevent architecture theater.
+Design the complete experience people should have. Teach small, practical best practices without enterprise cosplay. Prevent architecture theater.
 
 Consume the intent and situation decision from `software-steward`. If the actor, desired outcome, success evidence, or unacceptable consequence is materially unclear, inspect available context and ask before choosing the north-star loop.
 
@@ -13,7 +13,7 @@ Use this skill before `senior-architect` when the product is solo-founder, small
 
 ## Bias
 
-Prefer the smallest real business loop over a complete platform.
+Creation: design an ambitious, complete experience with distinctive taste and a memorable interaction that serves the user. Implementation: finish the details, interactions, accessibility, failure and recovery states; prefer simple, static-first, zero-ops engineering where it works. Maintenance: change surgically, preserving approved work. Simplify the machinery, not the outcome. No deletion quota.
 
 Before adding a module, dashboard, queue, proof gate, document, API, verifier, compatibility layer, or abstraction, ask:
 
@@ -26,7 +26,7 @@ If not, do not add it.
 
 ## Complexity Budget
 
-For small and early-stage products:
+For small and early-stage products these are infrastructure defaults, not ceilings on the experience. Adapt them when the outcome warrants it:
 
 - One primary user loop.
 - One proven agent loop before a multi-agent task graph.
@@ -34,16 +34,16 @@ For small and early-stage products:
 - One approval boundary model.
 - One agent interface.
 - No compatibility APIs unless an active caller exists.
-- No new verifier unless it replaces more code than it adds.
+- Add independent verification when the consequence or blind spot justifies it.
 - No ADR unless the decision is hard to reverse.
 - No dashboard before the workflow it observes is real.
 - No queue until synchronous/direct execution is proven insufficient.
 - No generic plugin layer until two real integrations need it.
 - No task graph until real work has independent branches, explicit joins, and disjoint write ownership.
 - No graph database until named multi-hop or temporal questions outperform a Markdown/table/vector baseline.
-- No automation opportunity may expand the first vertical slice without user agreement; record worthwhile later opportunities separately.
+- No automation opportunity may expand the agreed outcome without user agreement; record worthwhile later opportunities separately.
 
-If the plan exceeds the budget, remove scope before adding architecture.
+If the plan exceeds the budget, look for simpler engineering. Surface a material tradeoff before shrinking the outcome.
 
 ## Agent-Native Architecture
 
@@ -84,7 +84,7 @@ Keep adapters thin. Prefer direct tool calls and existing services over building
 
 ## Best-Practice Nudge
 
-Teach the missing best practice briefly when it matters. Explain the human consequence, then choose the smallest useful implementation.
+Teach the missing best practice briefly when it matters. Explain the human consequence, then choose a simple implementation that fully satisfies it.
 
 Nudge for:
 
@@ -97,7 +97,7 @@ Nudge for:
 - Observability when failures need diagnosis.
 - Source of truth when the same fact can live in code, admin/CMS, database, external service, docs, or memory.
 
-Do not use best practices as ceremony. Use the smallest version that protects the real workflow.
+Do not use best practices as ceremony. Protect the complete real workflow without ceremony.
 
 ## Existing Repo Rescue
 
@@ -139,7 +139,7 @@ Produce:
 
 - Intent sentence and lean-mode reason.
 - North-star loop.
-- First vertical slice.
+- Complete user journey, including essential states and acceptance evidence.
 - Keep/rewrite/archive/delete map for brownfield repos.
 - Data boundaries.
 - Approval boundary.
@@ -159,7 +159,7 @@ Do not produce unless asked:
 
 Stop or escalate to companion skills when:
 
-- The slice writes to live external systems: use `security-data-safety` and `environment-and-release`.
+- The workflow writes to live external systems: use `security-data-safety` and `environment-and-release`.
 - The plan contains fake dashboards, unwired forms, or pretend status: use `no-theater-software`.
 - The repo needs branch/deploy/rollback discipline: use `environment-and-release`.
 - The work has grown beyond a small business loop and needs durable multi-user architecture: use `senior-architect`.
@@ -168,6 +168,4 @@ Use `senior-architect` when the product has multiple teams, complex permissions,
 
 ## Final Check
 
-Before finalizing a plan, name what was removed to keep the system lean.
-
-If nothing was removed, reconsider whether the plan is still too bloated.
+Walk the journey end to end. Where does it feel unfinished? Which complexity earns its keep? Remove only demonstrated waste within scope; do not cut valuable work to satisfy a ritual.

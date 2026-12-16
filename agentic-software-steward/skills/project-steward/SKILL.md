@@ -50,6 +50,14 @@ Keep the base card proportional. Add supporting crafts, authority sources, a fea
 
 ## Route By Stage
 
+Set the finish line before breaking the work into checkpoints. Use the delivery mode to decide what to simplify:
+
+- **Creation:** Describe the complete customer journey and the distinctive moment that makes a real decision or action easier. Explore beyond the obvious template before choosing the implementation. Reject novelty that does no work for the customer.
+- **Implementation:** Carry that moment through to its useful result, including accessible alternatives, interruption and recovery. Prefer static delivery and local state when they fulfill the promise. Simplify the machinery, not the experience; a working slice is a checkpoint, not acceptance. Require no deletion quota.
+- **Maintenance:** Name the approved behavior and expression to preserve, change the cause of the defect, and replay the affected journey. Keep that narrow change policy out of creation briefs.
+
+Then select the current pass:
+
 - `explore-invent`: generate possibilities without production hardening.
 - `choose-direction`: select a coherent concept using audience, product, and owner taste.
 - `design-behavior`: define experience, interaction, states, and information hierarchy.
@@ -124,8 +132,8 @@ When authority is genuinely distributed, map it by decision and fact rather than
 For work that genuinely blends disciplines:
 
 1. Give the primary craft only the product truths, taste signals, named invariants, and feasibility envelope it needs.
-2. Produce or choose the result in the freedom zone.
-3. Freeze the selected expression at its actual authority state.
+2. Produce or choose the result in the freedom zone. When seeking different creative judgments, give specialists the same facts independently before sharing a preferred answer. Ask what the customer could do differently. Choose a coherent direction rather than averaging the proposals.
+3. Freeze the selected expression at its actual authority state. For a website, hand the builder the intended interaction, the art director's asset briefs and the writer's approved words. Give one builder ownership per candidate; route conflicts back to the craft that owns that decision.
 4. Create a narrow integration contract:
    - inputs and authoritative representations; add ownership, provenance, reconciliation, and conflict behavior when authority is distributed;
    - outputs;

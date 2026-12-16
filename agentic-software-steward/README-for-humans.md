@@ -20,6 +20,14 @@ Use `graph-engineering` when the shape of work or knowledge is the problem: mult
 
 Use `workflow-automation-architect` to notice worthwhile automation during any software build, even when the user did not explicitly ask. It asks about missing business intent only when the answer changes the architecture, distinguishes deterministic automation from model/agent judgment, invokes graph engineering only for graph-shaped work, and exports deduplicated opportunities to OB1/OpenBrain or Hermes's approval-based suggestions without silently creating jobs.
 
+For client-deployed business agents, the same skill now produces a portable
+workflow contract from a short Fit, Access, and Workflow interview. The core
+contract names logical integration ports, typed returns, action ceilings, and
+evaluation cases; a thin customer adapter owns provider accounts, credentials,
+endpoints, installation, and offboarding. The first starter catalog covers
+Sales and Marketing, Client Triage, Finance Review, Marketing Research, and
+Delivery Status without turning role names into standing authority.
+
 Use `local-client-prospector` to produce source-backed local-business research
 artifacts with identity confidence, problem evidence, capability fit, unknowns,
 and an explicit abstention path. Downstream business systems retain exact offer,

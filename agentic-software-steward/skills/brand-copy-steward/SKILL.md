@@ -11,7 +11,9 @@ Make every visible word intentional, useful, truthful to the product's current s
 
 Apply this skill to every newly created or materially changed user-facing surface even when the user did not explicitly request copywriting. This includes navigation, headings, labels, buttons, forms, helper text, onboarding, empty/loading/success/error/permission states, notifications, emails, exports, metadata, generated content, and marketing or checkout pages.
 
-Do not let a coding agent fill the UI with generic copy merely because the component needs text.
+Do not let a coding agent fill the UI with generic copy merely because the component needs text. Identify who owns the words before drafting. For Karbon websites, Marketing (Gemini 4 Neon) is the sole author, including repairs. Apply the writing steps below as a brief or review when you are not the author. Use `.work/copy-deck.json` → `public_copy` verbatim for every surface, including controls, alt text, accessibility names, metadata, downloads and failure states. Builders and reviewers fix bindings or layout, never phrasing, even during hardening.
+
+For a missing string or unsupported claim, send Marketing the affected ID, exact fact or state, source and constraint, not replacement prose. Inspect the actual photograph for image-specific claims; a general product description does not establish what is visible or installed. Request stable IDs and unchanged unaffected strings, then diff the returned deck. Keep open decisions, unconfirmed proposals and temporary-image notes only in `review-notes.md` under `## Open decisions` for portal review. Never add an inline caveat to rescue a claim.
 
 ## Read Existing Context First
 
@@ -77,7 +79,7 @@ Keep source support, currentness, and asset authorization separate. Source suppo
 
 Use owner-supplied ordinary qualitative positioning when it fits and is not contradicted. Apply formal proof requirements to material dependencies such as metrics, testimonials, comparisons, certifications, guarantees, deadlines, prices, and capabilities.
 
-If a claim cannot ship: prove it, build the capability, adjust it without losing the central promise, or remove it. Do not automatically turn strong preview copy into vague hedging. Keep unresolved proof outside the rendered copy and resolve it before production.
+If a claim cannot ship, hold it until evidence or working behavior supports it, or have the authorized writer revise or remove it. Do not automatically turn strong preview copy into vague hedging. Keep proof questions outside the rendered copy and resolve them before production.
 
 ## Product UI Standards
 
