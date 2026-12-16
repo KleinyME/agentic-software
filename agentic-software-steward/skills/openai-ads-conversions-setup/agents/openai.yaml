@@ -1,0 +1,6 @@
+interface:
+  display_name: "OpenAI Ads Pixel & Conversions API"
+  short_description: "Instrument privacy-safe OpenAI Ads Pixel and server-side CAPI events"
+  default_prompt: "Use $openai-ads-conversions-setup to instrument privacy-safe OpenAI Ads Pixel and server-side CAPI events."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Website to HyperFrames Showcase Video"
+  short_description: "Capture a live website and direct a 7-step storyboarded launch or ad video"
+  default_prompt: "Use $website-to-hyperframes to capture a live website and direct a 7-step storyboarded launch or ad video."
+policy:
+  allow_implicit_invocation: false

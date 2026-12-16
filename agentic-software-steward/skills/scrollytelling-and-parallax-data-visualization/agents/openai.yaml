@@ -1,0 +1,6 @@
+interface:
+  display_name: "Scrollytelling & Interactive Data Stories"
+  short_description: "Design sticky scroll-driven data stories and interactive visual rankings"
+  default_prompt: "Use $scrollytelling-and-parallax-data-visualization to design sticky scroll-driven data stories and interactive visual rankings."
+policy:
+  allow_implicit_invocation: false

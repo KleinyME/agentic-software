@@ -1,0 +1,6 @@
+interface:
+  display_name: "HyperFrames HTML Video & Motion Studio"
+  short_description: "Author multi-scene HTML/CSS/GSAP videos, shaders, captions, and Reels"
+  default_prompt: "Use $hyperframes to author multi-scene HTML/CSS/GSAP videos, shaders, captions, and Reels."
+policy:
+  allow_implicit_invocation: false

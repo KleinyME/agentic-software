@@ -1,0 +1,6 @@
+interface:
+  display_name: "HyperFrames CLI & Local Rendering"
+  short_description: "Init, lint, preview, transcribe, TTS, and render MP4s via HyperFrames CLI"
+  default_prompt: "Use $hyperframes-cli to init, lint, preview, transcribe, TTS, and render MP4s via HyperFrames CLI."
+policy:
+  allow_implicit_invocation: false
