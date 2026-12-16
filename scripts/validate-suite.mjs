@@ -5,7 +5,7 @@
 // legitimate rewrites, and passed even when the behavior behind the phrase was
 // gone. Everything checked here is a property a script can actually verify.
 //
-// Usage: node scripts/validate-suite.mjs [--report]
+// Usage: node scripts/validate-suite.mjs [--report] [--inventory]
 
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
@@ -156,6 +156,11 @@ if (showReport) {
   }
   const quiet = skills.filter((s) => s.userInvoked).map((s) => s.name).sort();
   console.log(`\nUser-invoked (no context cost): ${quiet.join(', ') || 'none'}\n`);
+}
+
+if (process.argv.includes('--inventory')) {
+  const { inventory, formatInventory } = await import('./audit-skill-inventory.mjs');
+  console.log(formatInventory(inventory()));
 }
 
 for (const w of warnings) console.warn(`warn: ${w}`);

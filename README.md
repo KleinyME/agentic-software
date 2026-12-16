@@ -114,6 +114,17 @@ powershell -ExecutionPolicy Bypass -File .\scripts\update-installed-skills.ps1 -
 
 Restart the host after syncing.
 
+## Audit local skills
+
+Run `node scripts/validate-suite.mjs --report --inventory` to include a read-only
+inventory. For names, paths, duplicate entries, missing managed files and
+per-role settings, run `node scripts/audit-skill-inventory.mjs --json`.
+Override locations with `--home`, `--hermes-home`, repeated `--project` or
+`--skills-json` paths. On Windows the defaults cover Karbon AI and Mission Control.
+Hermes configuration checks use its existing Python with PyYAML (`--python`).
+If unavailable, role access stays unknown. The report separates source files,
+plugin caches and CLI candidates. Only a live session can confirm actual loading.
+
 ## Use
 
 Invoke the neutral lead skill when a project is mixed or when you want the requested deliverable—not an inherited role label—to determine the posture:
