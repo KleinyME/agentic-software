@@ -116,6 +116,10 @@ Restart the host after syncing.
 
 ## Audit local skills
 
+The [routing guide](docs/skill-routing.md) explains how to choose automation
+methods and design handoffs. The inventory checks Karbon role guidance for
+unresolved native skills and missing project paths without printing role text.
+
 Run `node scripts/validate-suite.mjs --report --inventory` to include a read-only
 inventory. For names, paths, duplicate entries, missing managed files and
 per-role settings, run `node scripts/audit-skill-inventory.mjs --json`.

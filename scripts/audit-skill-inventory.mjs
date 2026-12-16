@@ -147,6 +147,34 @@ function checkProfile(role, cfg, roots, tiers, collisions) {
     unresolvedAutoLoad: autoLoad.filter(name => !candidates.includes(name)) };
 }
 
+// Only read skill IDs in the managed role block. Never include a profile's
+// instructions, examples or surrounding owner text in the inventory.
+function inspectRoutes(base, profile, projectNames, warnings, role) {
+  const file = join(base, 'SOUL.md');
+  if (!existsSync(file)) return null;
+  try {
+    const raw = read(file);
+    const block = raw.match(/<!-- karbon-routes:v1 -->([\s\S]*?)<!-- \/karbon-routes:v1 -->/);
+    if (!block && !raw.includes('karbon-routes:v1')) return null;
+    const native = [], project = [];
+    for (const line of (block?.[1] || '').split(/\r?\n/)) {
+      if (!line.startsWith('- ') || !line.includes(' → ')) continue;
+      for (const word of line.split(' → ').at(-1).split(', ')) {
+        const item = /^([\w.-]+)( \(project\))?$/.exec(word);
+        if (item) (item[2] ? project : native).push(item[1]);
+      }
+    }
+    if (!native.length && !project.length) warnings.push(role + ' managed role block missing or unreadable');
+    const missing = sorted([...native.filter(x => !profile.candidates.includes(x)),
+      ...project.filter(x => !projectNames.has(x) || profile.disabled.includes(x))]);
+    if (missing.length) warnings.push(role + ' unresolved role guidance: ' + missing.join(', '));
+    return {native: sorted(native), project: sorted(project), missing};
+  } catch {
+    warnings.push(role + ' guidance could not be checked');
+    return null;
+  }
+}
+
 export function inventory(options = {}) {
   const home = resolve(options.home || homedir());
   const hermes = resolve(options['hermes-home'] || (process.platform === 'win32' ? 'D:/Hermes/Runtime/karbon' : join(home, '.hermes')));
@@ -244,6 +272,8 @@ export function inventory(options = {}) {
       });
     }
     profiles[role] = checkProfile(role, cfg, roots, [trusted, [local], extra(cfg?.create, 'create'), extra(cfg?.external, 'external')], collisions);
+    const projectNames = new Set(projectRoots.flatMap(key => namesOf(roots[key].skills)));
+    profiles[role].guidance = inspectRoutes(base, profiles[role], projectNames, warnings, role);
   }
 
   const rows = [];
@@ -290,7 +320,8 @@ export function formatInventory(report) {
   }
   for (const [role, p] of Object.entries(report.profiles)) {
     lines.push('  ' + role + ' CLI ' + p.cli + ', ' + p.candidates.length + ' candidates (' + p.conditional.length + ' conditional), ' + p.suppressed.length
-      + ' suppressed, ' + p.autoLoad.length + ' auto-load' + (p.unresolvedAutoLoad.length ? ' unresolved ' + p.unresolvedAutoLoad.join(', ') : ''));
+      + ' suppressed, ' + p.autoLoad.length + ' auto-load' + (p.unresolvedAutoLoad.length ? ' unresolved ' + p.unresolvedAutoLoad.join(', ') : '')
+      + (p.guidance ? ', role guidance ' + p.guidance.native.length + ' native and ' + p.guidance.project.length + ' by project path' : ''));
   }
   lines.push(Object.entries(report.families).map(([name, rows]) => name + ' ' + rows.length).join(' · '));
   lines.push('Cross-root overlaps outside suite replicas — ' + Object.keys(report.overlaps).length + ' names (see --json)');

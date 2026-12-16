@@ -34,6 +34,21 @@ function fixture(t) {
   return { write, skill, audit };
 }
 
+test('separates assigned native and project methods and flags broken routes without exposing the prompt', {skip:!yamlAvailable}, t => {
+  const {write,skill,audit} = fixture(t);
+  write('runtime/profiles/coo/config.yaml','toolsets: [hermes-cli]\nplatform_toolsets: {cli: [skills]}\nskills: {disabled: [off-duty]}\n');
+  write('runtime/profiles/coo/SOUL.md', 'private-sentinel\n<!-- karbon-routes:v1 -->\n- private-sentinel → workflow-automation-architect, graph-engineering, off-duty\n- design → impeccable (project), missing (project)\n<!-- /karbon-routes:v1 -->\n- ignored → nope');
+  skill('runtime/profiles/coo/skills/workflow-automation-architect');
+  skill('runtime/profiles/coo/skills/graph-engineering');
+  skill('runtime/profiles/coo/skills/off-duty');
+  skill('project/skills/impeccable');
+  const report = audit('--python', python);
+  assert.deepEqual(report.profiles.coo.guidance, {
+    native: ['graph-engineering','off-duty','workflow-automation-architect'],
+    project: ['impeccable','missing'], missing:['missing','off-duty']
+  });
+});
+
 test('counts distinct roots and collisions without treating the project, archives or system tools as user installs', t => {
   const { write, skill, audit } = fixture(t);
   const file = skill('user/.codex/skills/project-steward');
