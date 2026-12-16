@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motion Design Engineering"
+  short_description: "Craft 60fps tactile micro-interactions, curves, and reduced-motion UI"
+  default_prompt: "Use $motion-design-engineering to refine interaction timing, spring/bezier curves, interruptible transitions, and reduced-motion accessibility."

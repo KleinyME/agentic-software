@@ -337,3 +337,41 @@ test("git commit ancestry blocks silent downgrades from an older checkout until 
   assert.match(readFileSync(path.join(dest, "demo", "SKILL.md"), "utf8"), /version 1/);
   assert.equal(JSON.parse(readFileSync(path.join(dest, ".agentic-software-steward-sync.json"), "utf8")).source_commit, v1);
 });
+
+test("personal-slim profile installs curated personal skills, retires business-only skills externally, and preserves third-party extras", (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), "agentic-personal-slim-"));
+  const dest = path.join(root, "codex-skills");
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+
+  // First install full suite + one third-party extra skill.
+  assert.equal(run(["--target", "codex", "--codex-dir", dest]).status, 0);
+  mkdirSync(path.join(dest, "custom-third-party"), { recursive: true });
+  writeFileSync(path.join(dest, "custom-third-party", "SKILL.md"), "---\nname: custom-third-party\ndescription: keep me.\n---\n");
+  assert.equal(existsSync(path.join(dest, "brand-copy-steward", "SKILL.md")), true);
+
+  // Switch destination to personal-slim with --retire.
+  const slim = run(["--target", "codex", "--codex-dir", dest, "--profile", "personal-slim", "--retire"]);
+  assert.equal(slim.status, 0, slim.stderr || slim.stdout);
+  assert.equal(existsSync(path.join(dest, "software-steward", "SKILL.md")), true);
+  assert.equal(existsSync(path.join(dest, "frontend-design", "SKILL.md")), true);
+  assert.equal(existsSync(path.join(dest, "motion-design-engineering", "SKILL.md")), true);
+  assert.equal(existsSync(path.join(dest, "remotion-video", "SKILL.md")), true);
+  assert.equal(existsSync(path.join(dest, "brand-copy-steward")), false, "business-only skill must retire from personal-slim");
+  assert.equal(existsSync(path.join(dest, "local-client-prospector")), false);
+  assert.equal(existsSync(path.join(dest, "custom-third-party", "SKILL.md")), true, "third-party skill must remain untouched");
+  const state = JSON.parse(readFileSync(path.join(dest, ".agentic-software-steward-sync.json"), "utf8"));
+  assert.equal(state.profile, "personal-slim");
+});
+
+test("hermes-profile target installs flat core suite plus client-website-delivery", (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), "agentic-hermes-profile-"));
+  const dest = path.join(root, "skills");
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+
+  const res = run(["--target", "hermes-profile", "--hermes-profile-dir", dest, "--profile", "hermes-os", "--retire"]);
+  assert.equal(res.status, 0, res.stderr || res.stdout);
+  assert.equal(existsSync(path.join(dest, "software-steward", "SKILL.md")), true);
+  assert.equal(existsSync(path.join(dest, "client-website-delivery", "SKILL.md")), true);
+  assert.equal(existsSync(path.join(dest, "client-website-delivery", "references", "static-site-preview-verification.md")), true);
+});
+

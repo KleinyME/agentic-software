@@ -1,7 +1,9 @@
 ---
 name: grill-me
-description: Start a relentless interview to settle a plan, design, or brief.
+description: "Alias for grilling. Stress-test a plan or design via focused interview."
 disable-model-invocation: true
 ---
 
-Call the Skill tool with "grilling".
+# Grill Me
+
+Load and follow the `grilling` skill using your host's skill loader (`skill_view`, `Skill`, or reading the sibling `../grilling/SKILL.md` file directly) and run its structured decision-tree interview against the user's current idea, plan, or spec.

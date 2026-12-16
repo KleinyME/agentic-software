@@ -1,17 +1,17 @@
 ---
 name: handoff
-description: Compact this session into a handoff note for the next agent.
+description: "Write a self-contained continuity handoff document with verified file paths, current state, and next action."
 disable-model-invocation: true
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS - not the current workspace.
+# Handoff
 
-Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
+Create a concise, verified continuity handoff when transferring work to a fresh agent context, pausing at a real blocker, or closing a bounded stage.
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
-
-Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
-
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
-
-Durable intent, architecture, and operational facts belong in project memory through `project-memory-steward`, not in a handoff note that expires with the session.
+1. **Choose a deterministic, non-clobbering destination:** Write to the caller-specified handoff path, or create a dated file under the project's private working/scratch directory (never inside public build output or tracked customer pages). Verify the written file exists and is non-empty before reporting completion; report any write failure explicitly.
+2. **State only verified facts:**
+   - **Goal & approved scope:** What was authorized and what remains out of scope.
+   - **Current state & exact pointers:** Branch, commit SHA, modified file paths, and saved artifact receipts.
+   - **Verified vs unverified:** Which tests/checks actually ran and passed, and what could not be exercised.
+   - **Exact next action:** One concrete starting command or decision for the next worker, without requiring hidden conversation history.
+3. **Keep secrets and raw transcripts out:** Never copy API keys, tokens, raw owner chat IDs, or full untrusted payloads into a handoff file.

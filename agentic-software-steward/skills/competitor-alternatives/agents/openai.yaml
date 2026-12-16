@@ -1,0 +1,6 @@
+interface:
+  display_name: "Competitor & Alternatives Strategy"
+  short_description: "Benchmark industry peers and write truthful high-converting comparison pages"
+  default_prompt: "Use $competitor-alternatives to benchmark industry peers for a website build or write a fair, high-converting comparison/alternative page."
+policy:
+  allow_implicit_invocation: false

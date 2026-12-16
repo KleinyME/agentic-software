@@ -1,0 +1,31 @@
+# Personal Facebook: analysis and screenshot publishing
+
+Use the owner's explicitly authorized native Chrome profile when the isolated browser is logged out. Resolve the profile from Chrome Local State profile.info_cache user_name; never copy cookies or passwords. Launch Chrome with the exact --profile-directory and dashboard URL.
+
+For multi-month review, Content > Content Library > date selector > Last 90 days. Export data > Create new data report > Content; confirm date range and Create report (.csv). Verify Report history shows Completed before downloading. Windows Downloads may be redirected: resolve HKCU Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders value {374DE290-123F-4565-9164-39C4925E467B}, not just ~/Downloads.
+
+Parse CSV with utf-8-sig, dedupe Post ID, rank numeric Views, and preserve source CSV, ranked JSON, and a personal-scoped report. A publish-date filter with Date=Lifetime means lifetime metrics for posts published in the window, not views earned only during that window. Export Interactions can differ from dashboard Engagement and fail to reconcile with reaction/comment/share fields: keep separate and flag rather than inventing a reconciliation. Verify images of winners through Permalink; captions alone omit the joke's subject.
+
+Native desktop captures can target Chrome's download bubble instead of the page: list_windows and capture exact pid/window_id. Coordinate diagnostics may incorrectly say desktop coordinates even when actual input accepts screenshot-relative coordinates. Prefer element indices; if unavailable, verify reported click destination and screenshot before retrying with the correct coordinate space. Do not repeat confirmed inputs. Avoid unrelated Messenger content and do not save whole-desktop captures into reports.
+
+For a small overnight batch, use Content Library → each caption → Post insights to collect reactions, clicks, comments, shares and approximate earnings separately. Click the preview timestamp to open the post permalink. On Windows, if the capture omits the address value, read only the exact verified Chrome HWND's UIAutomation Address and search bar ValuePattern (PowerShell UIAutomationClient); do not inspect browser credentials. Preserve dashboard discrepancies rather than forcing engagement totals to reconcile. Zero displayed in a metric tile is zero; an unavailable insights card is not.
+
+## Prepare an approved screenshot batch
+
+1. Persist a manifest with candidate permalink, selected parent/reply, source capture, final image path, caption, and per-item state. Preserve source captures privately; never upload the full browser screenshot.
+2. Crop the actual captured pixels with Pillow `Image.open(path).crop((left, top, right, bottom))`. Keep author/handle and the complete joke. If a chart, quote, or reply supplies the payoff, include it or prepare a separate image; do not discard it merely to achieve a preferred aspect ratio.
+3. Resize proportionately with `ImageOps.contain(..., Image.Resampling.LANCZOS)` and modest matching padding. A 1080-pixel-wide landscape image suits short text; 1080×1350 suits taller image posts. Treat these as starting canvases, not mandatory dimensions. Upscaling does not recover missing detail; recapture if the source text is too small.
+4. Inspect a contact sheet and the final individual images. Check clipped timestamps, partial engagement rows, source attribution, complete image edges, and mobile-size readability. Reinspect after crop changes rather than assuming the edit fixed the clipping.
+
+## Native Facebook upload checkpoints
+
+1. Confirm the personal profile identity, intended audience, and batch authorization before using Photo/video. Native Open dialogs may have a separate PID/window ID; discover and capture that exact dialog.
+2. Set its File name Edit control to the full image path using `computer_use(action='set_value', element=N, value=path)`, then verify the visible path before activating Open. This native ValuePattern route was exercised for file selection; it does not establish that web caption fields support the same operation.
+3. Verify the attachment inside the composer. If file selection returns to the profile without a visible composer, inspect the existing What's on your mind composer before uploading again: the selected image may already be retained there.
+4. Enter the caption through a supported route and read it back alongside the image and audience before submission. If the screenshot and accessibility tree identify different pages, stop input and rediscover the target; stale handles must not send text to another tab.
+5. On Facebook's Next → Post settings screen, verify the preview, audience, Publish now setting, and that unintended story/group sharing or paid boosting is off; Next is not publication. Submit once, then read back that exact resulting post before starting the next candidate. A dismissed composer or return to the profile proves neither publication nor correct content. Navigate past pinned posts to the newest regular posts and record the permalink and verified caption/image in the manifest; if a permalink cannot be collected, retain a scoped visual verification reference and label the missing link.
+6. Persist each item's submitted state immediately, then its verified state after readback. Verify sequentially rather than deferring the whole batch until the end, because tool limits or focus changes can otherwise leave several submissions uncertain. On resumption, check whether uncertain submissions already exist before retrying, preventing duplicate posts. Report prepared, attached, and submitted items separately from verified published items.
+
+## Approval versus delivery failures
+
+Keep owner authorization, runtime approval, and successful input delivery separate. When the owner explicitly requests a retry after an approval timeout, recapture the target and reissue the gated action through the normal tool. Offer Always allow only if the prompt exposes it; never claim permanent permission from a successful action alone. If approval succeeds but input delivery fails, report the technical failure rather than asking for the same consent again. Preserve the prepared batch and current composer state without describing unresolved focus/typing attempts as a proven publishing workflow.

@@ -58,6 +58,30 @@ function matchesRetired(key, name) {
   return key === name || key.endsWith(`/${name}`);
 }
 
+const PERSONAL_SLIM_SKILLS = new Set([
+  "100-year-copywriting-engine",
+  "ai-writing-audit",
+  "creative-director",
+  "diagnosing-bugs",
+  "evidence-before-completion",
+  "exponential-strategy",
+  "frontend-design",
+  "grill-me",
+  "grilling",
+  "lean-product-architect",
+  "motion-design-engineering",
+  "remotion-video",
+  "security-data-safety",
+  "senior-architect",
+  "software-steward",
+]);
+
+const PROFILES = {
+  "hermes-os": null,
+  full: null,
+  "personal-slim": PERSONAL_SLIM_SKILLS,
+};
+
 const TARGETS = {
   codex: {
     label: "Codex CLI",
@@ -83,6 +107,16 @@ const TARGETS = {
     envVar: "HERMES_SKILLS_DIR",
     restartHint: "The Hermes runtime tree is not version controlled; a reinstall wipes it. Re-run this after any Hermes update.",
   },
+  "hermes-profile": {
+    label: "Hermes profile",
+    sources: [
+      { root: "agentic-software-steward/skills", prefix: "" },
+      { root: "hermes-runtime-skills/software-development", prefix: "" },
+    ],
+    defaultDir: () => null,
+    envVar: "HERMES_PROFILE_SKILLS_DIR",
+    restartHint: "Hermes profile skills updated.",
+  },
 };
 
 function parseArgs(argv) {
@@ -97,6 +131,7 @@ function parseArgs(argv) {
     repoRoot: DEFAULT_REPO_ROOT,
     recordRepoRoot: null,
     backupDir: null,
+    profile: "hermes-os",
     dirs: {},
     extraRoots: [],
   };
@@ -111,6 +146,7 @@ function parseArgs(argv) {
     else if (arg === "--allow-downgrade") args.allowDowngrade = true;
     else if (arg === "--report") args.report = true;
     else if (arg === "--retire") args.retire = true;
+    else if (arg === "--profile") args.profile = next().trim();
     else if (arg === "--repo-root") args.repoRoot = path.resolve(next());
     else if (arg === "--record-repo-root") args.recordRepoRoot = path.resolve(next());
     else if (arg === "--backup-dir") args.backupDir = path.resolve(next());
@@ -119,12 +155,16 @@ function parseArgs(argv) {
     else if (arg === "--codex-dir") args.dirs.codex = next();
     else if (arg === "--claude-dir") args.dirs.claude = next();
     else if (arg === "--hermes-dir") args.dirs.hermes = next();
+    else if (arg === "--hermes-profile-dir") args.dirs["hermes-profile"] = next();
     else if (arg === "--extra-root") args.extraRoots.push(next());
     else if (arg === "--help" || arg === "-h") args.help = true;
     else throw new Error(`Unknown argument: ${arg}`);
   }
+  if (!Object.hasOwn(PROFILES, args.profile)) {
+    throw new Error(`Unknown profile "${args.profile}". Known: ${Object.keys(PROFILES).join(", ")}`);
+  }
   if (args.targets.length === 0 || args.targets.includes("all")) {
-    args.targets = Object.keys(TARGETS);
+    args.targets = ["codex", "claude", "hermes"];
   }
   for (const target of args.targets) {
     if (!TARGETS[target]) throw new Error(`Unknown target "${target}". Known: ${Object.keys(TARGETS).join(", ")}, all`);
@@ -470,7 +510,7 @@ function syncTarget(target, args) {
   // Validate backup location upfront before writing anything.
   resolveBackupBase(targetDir, args);
 
-  const skills = new Map();
+  const allSuiteSkills = new Map();
   for (const source of config.sources) {
     const sourceRoot = path.join(repoRoot, source.root);
     if (!existsSync(sourceRoot)) {
@@ -478,14 +518,26 @@ function syncTarget(target, args) {
     }
     for (const [name, sourceDir] of discoverSkills(sourceRoot)) {
       const targetName = [source.prefix, name].filter(Boolean).join("/");
-      if (skills.has(targetName)) {
+      if (allSuiteSkills.has(targetName)) {
         throw new Error(`Duplicate skill destination for ${target}: ${targetName}`);
       }
-      skills.set(targetName, sourceDir);
+      allSuiteSkills.set(targetName, sourceDir);
     }
   }
-  if (skills.size === 0) {
+  if (allSuiteSkills.size === 0) {
     return { target, skipped: true, reason: "No SKILL.md directories under the configured sources." };
+  }
+
+  const profileAllowlist = PROFILES[args.profile];
+  const skills = new Map();
+  const profileExcludedNames = new Set();
+  for (const [targetName, sourceDir] of allSuiteSkills) {
+    const leafName = path.posix.basename(targetName);
+    if (profileAllowlist && !profileAllowlist.has(leafName)) {
+      profileExcludedNames.add(targetName);
+    } else {
+      skills.set(targetName, sourceDir);
+    }
   }
 
   const fullState = readFullState(targetDir);
@@ -506,7 +558,10 @@ function syncTarget(target, args) {
     plan.push({ name, sourceDir, destDir, entry, ...classify(name, sourceDir, destDir, saved, entry) });
   }
 
-  const retiredManifest = readRetired(repoRoot);
+  const retiredManifest = [
+    ...readRetired(repoRoot),
+    ...[...profileExcludedNames].map((name) => ({ name: path.posix.basename(name), replacedBy: `${args.profile} profile` })),
+  ];
   const installedElsewhere = Object.keys(saved).filter((name) => !skills.has(name));
   const retired = [];
   for (const entry of retiredManifest) {
@@ -623,6 +678,7 @@ function applyTarget(result, args) {
   const statePayload = {
     version: 1,
     repo_root: recordedRoot,
+    profile: args.profile,
     ...(result.currentCommit ? { source_commit: result.currentCommit } : result.savedCommit ? { source_commit: result.savedCommit } : {}),
     synced_at: new Date().toISOString(),
     ...(args.skills.length ? { selected_skills: args.skills } : {}),

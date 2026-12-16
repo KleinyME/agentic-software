@@ -1,0 +1,6 @@
+interface:
+  display_name: "Remotion Video & Creative Cards"
+  short_description: "Render programmatic React MP4 videos, Reels, tutorials, and ad cards"
+  default_prompt: "Use $remotion-video to build and render a deterministic React/Remotion video composition or high-contrast static ad/social card."
+policy:
+  allow_implicit_invocation: false
