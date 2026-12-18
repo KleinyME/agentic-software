@@ -106,7 +106,7 @@ Check both code and behavior:
 - sent email or notification previews;
 - safe failure paths and production logging behavior.
 
-Add focused tests that prove prohibited fields are absent, not merely invisible. For authored decks, also prove required content survived and no new wording appeared. Follow [the locked-deck checks](references/ui-integration-patterns.md#locked-copy-decks) after builds, resumed runs and repairs.
+Add focused tests that prove internal/private fields (secrets, owner notes, internal paths, raw audit payloads) are absent from public surfaces, not merely invisible. For Karbon website previews, keep private owner proposals in `proposals.md` and never leak internal preview caveats into rendered customer-facing copy.
 
 ## Finding Format
 
