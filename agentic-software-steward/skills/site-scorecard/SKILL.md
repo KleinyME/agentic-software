@@ -124,24 +124,38 @@ Recommended:
    and reserve `stillToConfirm` for facts that block truthful delivery.
 7. **Readout** — fill `peopleView` meter values from the dimension scores
    (×10), set tones, and write the `diagnosis` paragraph in plain English.
-8. **Narrative review** - write `whatISee`, `whatMattersMost`, `whatIdChange`,
-   `action`, `evidenceIds`, `recommendedPackage`, and `stillToConfirm`.
-   Lead with one observed fact and its location. Say what to do first.
-   For AI discovery, use the buyer’s actual question and the count of
-   returned answers that named the business. Distinguish citations from
-   endorsements. Give a page-specific edit in the business’s language and
-   a way to verify it. Use only verified facts. Put research limits beside
-   the evidence once. A missing sample is not a miss.
-   Choose `keep`, `improve`, `rebuild`, or `undetermined` before any package.
-   A healthy site can need no work. Prefer specific improvements to an existing
-   site. Rebuilding requires material observed problems or an explicit owner
-   goal, explaining why selective improvement is insufficient.
-   Improve/rebuild cite observed warn/fail check IDs; `owner_direction` cites
-   an active owner-stated audience or offer change. Preservation alone cannot
-   justify rebuilding. Templates, absent staff photos, optional metadata and
-   AI-list samples do not establish business harm or lost traffic or leads.
-   Set `recommendedPackage` to null except for rebuilding; then use a current
-   Karbon offer name and evidence-grounded `why`. `stillToConfirm` may be empty.
+8. **Shared assessment, Vision & Committed Narrative (`Prompt 1` → `Vision` → `Prompt 2A` OR `Prompt 2B`)** —
+   - **Single-path mode (`tone`):** Read `tone` (`'nice'` by default, `'roast'` only when opted in upfront) from the draft record / job instructions. Run the shared investigation once, author the earnest `vision`, and write **only** the selected narrative voice (`Prompt 2A` when `tone === 'nice'`, `Prompt 2B` when `tone === 'roast'`). Never generate both voices on a live run.
+   - **Shared investigation (`sharedAssessment`):**
+     - Infer category, purchase stakes, and buyer mindset from first principles without stock tropes.
+     - Simulate 3 distinct buyer tasks walking real public paths (never submitting forms, contacting anyone, or placing orders).
+     - Establish Desire-First Order of Attention: what outcome the buyer wants first, what practitioner craft decision proves credibility second, and where each belongs.
+     - Evaluate all 12 categories (`first_impressions`, `customer_questions`, `conversion_psychology`, `trust_credibility`, `design_quality`, `authenticity`, `visual_execution`, `mobile_one_hand`, `competitive_positioning`, `content_quality`, `missed_opportunities`, `measured_technical_performance`) and all 7 psychological tests (`logo_swap`, `reason_to_choose_you`, `customer_psychology`, `ai_slop`, `amateur_hour`, `owner_blindness`, `uncomfortable_truth`).
+     - Research 3–5 verified local competitors serving comparable buyers in the same market (recording `peers`, `logoSwapVerdict`, `competitorExplainsBetter`, `targetSubstantiatedAdvantage`, `marketBlindSpot`). Name verified local competitors inside the private report only.
+     - Run "Follow the Footer" forensics: distinguish actual design/build credits from platform/hosting badges; when a credible studio credit exists, inspect up to 10 live businesses carrying that credit, count exact repeated details (`matchedCount` of `checkedCount`), note genuine customizations, capture 1–2 representative peer viewport screenshots when meaningful clone repetition exists, and frame one fair question for the studio without guessing fees or alleging misconduct.
+   - **Inspiring Vision (`vision` — ALWAYS earnest, NEVER roast):** Write `headline`, `intro`, and 2–4 connected customer-experience `proposals` (`title`, `customerStory`, `businessImpact`) derived organically from this business's real operations, reviews, and gaps. Keep this voice warm, respectful, and inspiring even when `tone === 'roast'`.
+   - **Committed Story (`story`) & `roastShareCard`:**
+     - Target 500–750 words across `story.paragraphs` when evidence is rich (scaling down to ~250–400 words when evidence is lean; never pad), include `story.uncomfortableTruth`, `story.firstFixSummary`, and `story.paragraphEvidenceMap`.
+     - In `roast` mode, derive every joke strictly from observed wording, visual choices, contradictions, competitor overlap, or verified footer-clone counts on *this* website (the Roast Logo-Swap Test). Aim humor at the website, never personal qualities, staff, customers, or rivals. If `action === 'keep'` and the site truly earns trust, write a reverse-roast admitting what spoiled the roast material.
+     - When `tone === 'roast'`, extract `roastShareCard` (`<= 45` words, self-contained setup + punchline, 100% anonymous: zero business names, domains, phones, addresses, staff names, studio names, or competitor names; set `null` if no excerpt is safely anonymous). When `tone === 'nice'`, set `roastShareCard` to `null`.
+   - **Legacy compatibility (`narrativeReview`):** Keep `whatISee`, `whatMattersMost`, `whatIdChange`,
+     `action`, `evidenceIds`, `recommendedPackage`, `stillToConfirm`, and `email` populated and aligned.
+     Lead with one observed fact and its location. Say what to do first.
+     For AI discovery, use the buyer’s actual question and the count of
+     returned answers that named the business. Distinguish citations from
+     endorsements. Give a page-specific edit in the business’s language and
+     a way to verify it. Use only verified facts. Put research limits beside
+     the evidence once. A missing sample is not a miss.
+     Choose `keep`, `improve`, `rebuild`, or `undetermined` before any package.
+     A healthy site can need no work. Prefer specific improvements to an existing
+     site. Rebuilding requires material observed problems or an explicit owner
+     goal, explaining why selective improvement is insufficient.
+     Improve/rebuild cite observed warn/fail check IDs; `owner_direction` cites
+     an active owner-stated audience or offer change. Preservation alone cannot
+     justify rebuilding. Templates, absent staff photos, optional metadata and
+     AI-list samples do not establish business harm or lost traffic or leads.
+     Set `recommendedPackage` to null except for rebuilding; then use a current
+     Karbon offer name and evidence-grounded `why`. `stillToConfirm` may be empty.
 9. **Gate bookkeeping** — set `factsVerified` honestly; write `stillOpen`
    (the most important unresolved gap, owner-facing); legacy drafts only:
    remove the "judgment pass not yet completed" blocker once steps 3–7 are

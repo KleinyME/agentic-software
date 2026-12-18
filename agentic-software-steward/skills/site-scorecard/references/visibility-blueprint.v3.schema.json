@@ -258,6 +258,26 @@
       }
     },
     "stillOpen": { "type": "string", "minLength": 1, "description": "The most important unresolved gap, owner-facing" },
+    "tone": {
+      "enum": ["nice", "roast"],
+      "description": "Committed editorial tone selected upfront by the requester ('nice' by default, 'roast' on opt-in)."
+    },
+    "vision": {
+      "$ref": "#/$defs/blueprintVision",
+      "description": "Inspiring 'What's Possible for [Business]' vision. Always earnest partner voice, never roast."
+    },
+    "story": {
+      "$ref": "#/$defs/blueprintStory",
+      "description": "Committed narrative review (Prompt 2A or Prompt 2B) with The Uncomfortable Truth and paragraph-to-evidence map."
+    },
+    "sharedAssessment": {
+      "$ref": "#/$defs/blueprintSharedAssessment",
+      "description": "Structured Prompt 1 deep investigation across 12 categories, 7 psychological tests, 3–5 local competitors, and footer forensics."
+    },
+    "roastShareCard": {
+      "anyOf": [{ "$ref": "#/$defs/roastShareCard" }, { "type": "null" }],
+      "description": "Anonymized shareable roast excerpt (<= 45 words, zero identifying details) when tone === 'roast'."
+    },
     "deltas": {
       "type": "object",
       "required": ["previousRunId", "previousGeneratedAt", "checks", "dimensions", "questions", "summary"],
@@ -353,6 +373,281 @@
         { "properties": { "kind": { "const": "homework" }, "homeworkId": { "type": "string" } }, "required": ["kind", "homeworkId"] },
         { "properties": { "kind": { "const": "none" }, "reason": { "type": "string" } }, "required": ["kind", "reason"] }
       ]
+    },
+    "evaluationCategoryId": {
+      "enum": [
+        "first_impressions",
+        "customer_questions",
+        "conversion_psychology",
+        "trust_credibility",
+        "design_quality",
+        "authenticity",
+        "visual_execution",
+        "mobile_one_hand",
+        "competitive_positioning",
+        "content_quality",
+        "missed_opportunities",
+        "measured_technical_performance"
+      ]
+    },
+    "psychologicalTestId": {
+      "enum": [
+        "logo_swap",
+        "reason_to_choose_you",
+        "customer_psychology",
+        "ai_slop",
+        "amateur_hour",
+        "owner_blindness",
+        "uncomfortable_truth"
+      ]
+    },
+    "blueprintVision": {
+      "type": "object",
+      "required": ["headline", "intro", "proposals"],
+      "properties": {
+        "headline": { "type": "string", "minLength": 1 },
+        "intro": { "type": "string", "minLength": 1 },
+        "proposals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["title", "customerStory", "businessImpact"],
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "customerStory": { "type": "string", "minLength": 1 },
+              "businessImpact": { "type": "string", "minLength": 1 },
+              "howItWorks": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "blueprintStory": {
+      "type": "object",
+      "required": ["headline", "uncomfortableTruth", "paragraphs", "firstFixSummary", "paragraphEvidenceMap"],
+      "properties": {
+        "headline": { "type": "string", "minLength": 1 },
+        "uncomfortableTruth": { "type": "string", "minLength": 1 },
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "firstFixSummary": { "type": "string", "minLength": 1 },
+        "whatToLeaveAlone": { "type": "string" },
+        "paragraphEvidenceMap": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["paragraphIndex", "evidenceIds"],
+            "properties": {
+              "paragraphIndex": { "type": "integer", "minimum": 0 },
+              "evidenceIds": { "type": "array", "items": { "type": "string" } },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "blueprintSharedAssessment": {
+      "type": "object",
+      "required": ["customerDecision", "orderOfAttention", "sevenTests", "localCompetitors"],
+      "properties": {
+        "customerDecision": {
+          "type": "object",
+          "required": ["primaryService", "serviceArea", "intendedCustomer", "buyingSituation", "desiredAction", "goalsAuthority", "simulations"],
+          "properties": {
+            "primaryService": { "type": "string", "minLength": 1 },
+            "serviceArea": { "type": "string", "minLength": 1 },
+            "intendedCustomer": { "type": "string", "minLength": 1 },
+            "buyingSituation": { "type": "string", "minLength": 1 },
+            "desiredAction": { "type": "string", "minLength": 1 },
+            "goalsAuthority": { "enum": ["owner_confirmed", "inferred", "mixed"] },
+            "simulations": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "required": ["persona", "task", "concern", "hesitationReason", "questionsInOrder", "whereAnswered"],
+                "properties": {
+                  "persona": { "type": "string", "minLength": 1 },
+                  "task": { "type": "string", "minLength": 1 },
+                  "concern": { "type": "string", "minLength": 1 },
+                  "hesitationReason": { "type": "string", "minLength": 1 },
+                  "entryPage": { "type": "string" },
+                  "questionsInOrder": { "type": "array", "items": { "type": "string" } },
+                  "whereAnswered": { "type": "string", "minLength": 1 },
+                  "unansweredQuestion": { "type": "string" },
+                  "stoppingUncertainty": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "orderOfAttention": {
+          "type": "object",
+          "required": ["desiredOutcome", "desktopFirstImpression", "mobileFirstImpression", "whatShouldLead", "craftDecisionAndBenefit", "whereProofBelongs", "laterQuestionAnswered"],
+          "properties": {
+            "desiredOutcome": { "type": "string", "minLength": 1 },
+            "desktopFirstImpression": { "type": "string", "minLength": 1 },
+            "mobileFirstImpression": { "type": "string", "minLength": 1 },
+            "whatShouldLead": { "type": "string", "minLength": 1 },
+            "craftDecisionAndBenefit": { "type": "string", "minLength": 1 },
+            "whereProofBelongs": { "type": "string", "minLength": 1 },
+            "laterQuestionAnswered": { "type": "string", "minLength": 1 }
+          }
+        },
+        "twelveCategories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["categoryId", "verdict", "observation"],
+            "properties": {
+              "categoryId": { "$ref": "#/$defs/evaluationCategoryId" },
+              "verdict": { "enum": ["strong", "mixed", "weak", "not_checked"] },
+              "observation": { "type": "string", "minLength": 1 },
+              "sourceUrl": { "type": "string" },
+              "device": { "enum": ["desktop", "mobile", "both"] }
+            }
+          }
+        },
+        "sevenTests": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "required": ["testId", "verdict", "finding"],
+            "properties": {
+              "testId": { "$ref": "#/$defs/psychologicalTestId" },
+              "verdict": { "enum": ["pass", "mixed", "fail", "not_checked"] },
+              "finding": { "type": "string", "minLength": 1 },
+              "evidenceIds": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "localCompetitors": {
+          "type": "object",
+          "required": ["searchTerms", "checkedAt", "verifiedCount", "peers", "logoSwapVerdict"],
+          "properties": {
+            "searchTerms": { "type": "array", "items": { "type": "string" } },
+            "checkedAt": { "type": "string", "minLength": 1 },
+            "verifiedCount": { "type": "integer", "minimum": 0 },
+            "verificationLimitReason": { "type": "string" },
+            "peers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["businessName", "url", "localOverlapEvidence", "openingPromise", "specificProof", "primaryAction"],
+                "properties": {
+                  "businessName": { "type": "string", "minLength": 1 },
+                  "url": { "type": "string", "minLength": 1 },
+                  "localOverlapEvidence": { "type": "string", "minLength": 1 },
+                  "inclusionReason": { "type": "string" },
+                  "openingPromise": { "type": "string", "minLength": 1 },
+                  "specificProof": { "type": "string", "minLength": 1 },
+                  "pivotalQuestionAnswer": { "type": "string" },
+                  "primaryAction": { "type": "string", "minLength": 1 },
+                  "pathFriction": { "type": "string" },
+                  "desktopScreenshotUrl": { "type": "string" },
+                  "mobileScreenshotUrl": { "type": "string" }
+                }
+              }
+            },
+            "logoSwapVerdict": { "type": "string", "minLength": 1 },
+            "competitorExplainsBetter": { "type": "string" },
+            "targetSubstantiatedAdvantage": { "type": "string" },
+            "marketBlindSpot": { "type": "string" }
+          }
+        },
+        "footerForensics": {
+          "type": "object",
+          "required": ["creditFound"],
+          "properties": {
+            "creditFound": { "type": "boolean" },
+            "attributionRole": { "enum": ["designed_by", "built_by", "maintained_by", "hosted_by", "powered_by", "ambiguous", "none"] },
+            "exactAttribution": { "type": "string" },
+            "attributionSourceUrl": { "type": "string" },
+            "creditDestinationUrl": { "type": "string" },
+            "studioName": { "type": "string" },
+            "checkedAt": { "type": "string" },
+            "sitesExaminedCount": { "type": "integer", "minimum": 0 },
+            "peersExamined": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["businessName", "url"],
+                "properties": {
+                  "businessName": { "type": "string" },
+                  "url": { "type": "string" },
+                  "industry": { "type": "string" }
+                }
+              }
+            },
+            "repeatedDetails": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["detail", "matchType", "matchedCount", "checkedCount", "exampleUrls"],
+                "properties": {
+                  "detail": { "type": "string", "minLength": 1 },
+                  "matchType": { "enum": ["exact", "visual_resemblance"] },
+                  "matchedCount": { "type": "integer", "minimum": 0 },
+                  "checkedCount": { "type": "integer", "minimum": 0 },
+                  "exampleUrls": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            },
+            "meaningfulCustomizations": { "type": "array", "items": { "type": "string" } },
+            "buyerChoiceImpact": { "type": "string" },
+            "questionForStudio": { "type": "string" },
+            "visualComparisons": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["peerBusinessName", "peerUrl", "peerScreenshotUrl", "repeatedDetail"],
+                "properties": {
+                  "peerBusinessName": { "type": "string", "minLength": 1 },
+                  "peerUrl": { "type": "string", "minLength": 1 },
+                  "peerScreenshotUrl": { "type": "string", "minLength": 1 },
+                  "targetScreenshotUrl": { "type": "string" },
+                  "viewport": { "enum": ["desktop", "mobile"] },
+                  "repeatedDetail": { "type": "string", "minLength": 1 },
+                  "capturedAt": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "evidenceLedger": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind", "source", "excerpt"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "kind": { "enum": ["measured", "observed", "judgment"] },
+              "source": { "type": "string", "minLength": 1 },
+              "device": { "enum": ["desktop", "mobile", "both", "source"] },
+              "excerpt": { "type": "string", "minLength": 1 },
+              "uncertainty": { "type": "string" },
+              "alternativeExplanation": { "type": "string" }
+            }
+          }
+        },
+        "limits": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "roastShareCard": {
+      "type": "object",
+      "required": ["quote"],
+      "properties": {
+        "quote": { "type": "string", "minLength": 1 },
+        "subline": { "type": "string" }
+      }
     }
   }
 }
